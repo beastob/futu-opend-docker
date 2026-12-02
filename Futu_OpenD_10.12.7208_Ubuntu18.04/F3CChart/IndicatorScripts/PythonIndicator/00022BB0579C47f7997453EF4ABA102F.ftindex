@@ -1,0 +1,13 @@
+
+ 00022BB0579C47f7997453EF4ABA102F’#<note>332464</note>
+indicator('VOL', '<name>211481</name>', False)
+
+
+#<note>332465</note>
+if __name__ == "__main__":
+    #<note>332466</note>
+    plot("VOL", vola(), style=Line.histogram, linewidth=9)
+            
+    #<note>335178</note>
+    output_parameter(VOL1=vola())
+Øó 

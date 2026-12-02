@@ -1,0 +1,23 @@
+
+ 92FF3D45F761451cBE863E9CA8F42FF1ë#<note>332464</note>
+indicator("LSMA", "<name>231851</name>", True)
+
+def lsma(n=25):
+    #<note>341776</note>
+    lsma_ = close().forcast(n) - close().slope(n)
+    return lsma_
+
+
+#<note>332465</note>
+if __name__ == "__main__":
+    #<note>332918</note>
+    n = input_parameter("<param>211489</param>", 25)
+
+    #<note>332919</note>
+    lsma_ = lsma(n)
+    
+    #<note>332466</note>
+    plot('LSMA', lsma_, color=Color.hex('#FF8D1E'))
+
+    #<note>335178</note>
+    output_parameter(LSMA=lsma_)É– 

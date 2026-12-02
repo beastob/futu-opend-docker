@@ -1,0 +1,40 @@
+
+ AABF157B31594b96B12AC31B1048FFD5Ð	#<note>332464</note>
+indicator('IC', '<name>211485</name>', True)
+
+from fta import hhv, llv
+from ftool import iff
+
+
+def ic(short=9, mid=26, long=52):
+    #<note>333034</note>
+    cl = (hhv(high(), short) + llv(low(), short)) / 2
+    dl = (hhv(high(), mid) + llv(low(), mid)) / 2
+    ll = ref(close(), -mid)
+    a = (cl + dl) / 2
+    b = (llv(low(), long) + hhv(high(), long)) / 2
+    return cl, dl, ll, a, b
+
+
+#<note>332465</note>
+if __name__ == "__main__":
+    #<note>332918</note>
+    short = input_parameter("<param>211978</param>", 9)
+    mid = input_parameter("<param>211977</param>", 26)
+    long = input_parameter("<param>211976</param>", 52)
+
+    #<note>332919</note>
+    cl, dl, ll, a, b = ic(short, mid, long)
+    
+    #<note>332466</note>
+    plot("CL", cl, color=Color.gray)
+    plot("DL", dl, color=Color.magenta)
+    plot("LL", ll, color=Color.blue)
+    plot("A", a, color=Color.red, style=Line.line_dashed, ref=mid)
+    plot("B", b, color=Color.green, style=Line.line_dashed, ref=mid)
+    color_seq = iff(a < b, Color.hex('#449944'), Color.hex('#FF0000'))
+    plot_stickline('IC', ~is_na(a), a, b, 0.1, True, color=color_seq, ref=mid)
+    
+    #<note>335178</note>
+    output_parameter(CL=cl, DL=dl, LL=ll, A=a, B=b)
+»ó 

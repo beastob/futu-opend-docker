@@ -1,0 +1,51 @@
+
+ A4FC63217CB64fbb90026E3280780E90»#<note>332464</note>
+indicator('VOLTDX', '<name>211483</name>', False)
+
+import math
+from ftool import iff, curr_bars_count
+from fdatetime import period, from_open, total_trading_minute
+
+
+def voltdx():
+    #<note>341826</note>
+    params_dict = {
+        BarType.K_1M: 1,
+        BarType.K_3M: 3,
+        BarType.K_5M: 5,
+        BarType.K_10M: 10,
+        BarType.K_15M: 15,
+        BarType.K_30M: 30,
+        BarType.K_60M: 60,
+        BarType.K_120M: 120,
+        BarType.K_180M: 180,
+        BarType.K_240M: 240,
+        BarType.K_DAY: total_trading_minute()
+    }
+    total = params_dict.get(period(), 1)
+    mtime = from_open() % total
+    ctime = total if mtime < 0.5 else mtime
+    vvol = iff((curr_bars_count(vol()) == 0) & (vola() > 1), vol() * (total + 3) / (ctime + 3), math.nan)
+    return vvol
+
+
+#<note>332465</note>
+if __name__ == "__main__":
+    #<note>332918</note>
+    m1 = input_parameter("<param>211489</param>", 5)
+    m2 = input_parameter("<param>211489</param>", 10)
+
+    #<note>332919</note>
+    vvol = voltdx()
+    vol_ = vol()
+    vvol_1 = vol_.sma(m1)
+    vvol_2 = vol_.sma(m2)
+
+    #<note>332466</note>
+    plot_stickline("VVOL", (curr_bars_count(vol()) == 0) & (vola() > 1), vvol, 0, color=Color.hex("00C0C0"), width=1)
+    plot("VOL", vol_, style=Line.histogram, linewidth=9)
+    plot(f"MAVOL{m1}", vvol_1)
+    plot(f"MAVOL{m2}", vvol_2)
+
+    #<note>335178</note>
+    output_parameter(VVOL=vvol, VOLUME=vol_, MAVOL1=vvol_1, MAVOL2=vvol_2)Úó 

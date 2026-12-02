@@ -1,0 +1,39 @@
+
+ 76D5B8990C3040ba989D6DC6392C5274²	#<note>332464</note>
+indicator('CRSI', '<name>231845</name>', False)
+from fta import lod, smma
+from ftool import iff, bars_last
+
+
+def crsi(n1=3, n2=2, n3=100):
+    #<note>341761</note>
+    temp1 = max(close() - close().ref(1), 0)
+    temp2 = abs(close() - close().ref(1))
+    rsi1 = temp1.smma(n=n1, m=1) / temp2.smma(n=n1, m=1) * 100
+    temp3 = (close() - close().ref(1)) / close().ref(1)
+    roc = (lod(temp3, n3 + 1) - 1) / n3 * 100
+    ups = iff(close() > close().ref(1), 1, 0)
+    downs = iff(close() < close().ref(1), -1, 0)
+    updown = ups + downs
+    upday = bars_last(updown < 1)
+    downday = -bars_last(updown > -1)
+    ud = upday + downday
+    rsi2 = smma(max(ud - ud.ref(1), 0), n=n2, m=1) / smma(abs(ud - ud.ref(1)), n=n2, m=1) * 100
+    return (rsi1 + roc + rsi2) / 3
+
+
+#<note>332465</note>
+if __name__ == "__main__":
+    #<note>332918</note>
+    n1 = input_parameter("<param>211488</param>", 3)
+    n2 = input_parameter("<param>211488</param>", 2)
+    n3 = input_parameter("<param>211489</param>", 100)
+
+    #<note>332919</note>
+    crsi_ = crsi(n1, n2, n3)
+
+    #<note>332466</note>
+    plot('CRSI', crsi_, color=Color.blue)
+
+    #<note>335178</note>
+    output_parameter(CRSI=crsi_)Ã– 

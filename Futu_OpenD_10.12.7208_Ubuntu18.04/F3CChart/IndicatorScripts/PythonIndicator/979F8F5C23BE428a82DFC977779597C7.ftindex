@@ -1,0 +1,20 @@
+
+ 979F8F5C23BE428a82DFC977779597C7Ь#<note>332464</note>
+indicator("WVAD", "<name>211460</name>", False)
+
+def wvad():
+    #<note>341834</note>
+    wvad_ = (close() - open()) / (high() - low()) * vol()
+    return wvad_
+
+
+#<note>332465</note>
+if __name__ == "__main__":
+    #<note>332919</note>
+    wvad_ = wvad()
+
+    #<note>332466</note>
+    plot("WVAD", wvad_, color=Color.hex("#FF8D1E"))
+
+    #<note>335178</note>
+    output_parameter(WVAD=wvad_)ву 

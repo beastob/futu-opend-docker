@@ -1,0 +1,32 @@
+
+ D79D3A0171004c19B1F28FE1A7A26CCAм#<note>332464</note>
+indicator('RSI', '<name>211432</name>', False)
+
+from fta import smma
+
+
+def rsi(n):
+    #<note>333079</note>
+    lc = close().ref(1)
+    rsi_ = smma(max(close() - lc, 0), n, 1) / smma(abs(close() - lc), n, 1) * 100
+    return rsi_
+
+
+#<note>332465</note>
+if __name__ == '__main__':
+    #<note>332918</note>
+    n1 = input_parameter("<param>211488</param>", 6)
+    n2 = input_parameter("<param>211488</param>", 12)
+    n3 = input_parameter("<param>211488</param>", 24)
+    
+    #<note>332466</note>
+    plot(f"RSI{n1}", rsi(n1), color=Color.hex("#FF8D1E"))
+    plot(f"RSI{n2}", rsi(n2), color=Color.hex("#0CAEE6"))
+    plot(f"RSI{n3}", rsi(n3), color=Color.hex("#E970DC"))
+    plot_hline('line1', 20)
+    plot_hline('line2', 50)
+    plot_hline('line3', 80)
+            
+    #<note>335178</note>
+    output_parameter(RSI1=rsi(n1), RSI2=rsi(n2), RSI3=rsi(n3))
+Ру 

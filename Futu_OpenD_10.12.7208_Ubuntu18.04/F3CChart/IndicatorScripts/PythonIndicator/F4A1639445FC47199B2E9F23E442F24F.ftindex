@@ -1,0 +1,26 @@
+
+ F4A1639445FC47199B2E9F23E442F24F»#<note>332464</note>
+indicator("WF", "<name>231838</name>", True)
+
+from ftool import find_n_highest_bars, find_n_lowest_bars, find_n_highest
+
+
+def wf(p=2):
+    #<note>341832</note>
+    gap = close().std(21)
+    peak_cond = (find_n_highest(high(), 0, p+1, 1) == high(p)) & (find_n_highest_bars(high(), p, p+1, 1) == p) & (find_n_highest(high(), p, p+1, 1) != find_n_highest(high(), p, p+1, 2) )
+    bottom_cond = (find_n_lowest_bars(low(), 0, p+1, 1) == p) & (find_n_lowest_bars(low(), p, p+1, 1) == p)
+    return peak_cond, bottom_cond, gap
+
+
+#<note>332465</note>
+if __name__ == "__main__":
+    #<note>332918</note>
+    p = input_parameter("<param>231856</param>", 2)
+    
+    #<note>332919</note>
+    peak_cond, bottom_cond, gap = wf(p)
+    
+    #<note>332466</note>
+    plot_icon('BULL', peak_cond.ref(-p), high() + 0.2 * gap, Shape.arrowup, color=Color.up)
+    plot_icon('BEAR', bottom_cond.ref(-p), low() - 0.2 * gap, Shape.arrowdown,color=Color.down)¼– 

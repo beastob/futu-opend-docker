@@ -1,0 +1,26 @@
+
+ 7E84D95058B540afA48A2690EFEF761D©#<note>332464</note>
+indicator('HMA', '<name>231849</name>', True)
+
+def hma(n=9):
+    #<note>341774</note>
+    wma1 = close().wma(int(n / 2))
+    wma2 = close().wma(n)
+    temp = 2 * wma1 - wma2
+    hma_ = temp.wma(int(n ** 0.5))
+    return hma_
+
+
+#<note>332465</note>
+if __name__ == "__main__":
+    #<note>332918</note>
+    n = input_parameter("<param>211488</param>", 9)
+
+    #<note>332919</note>
+    hma_ = hma(n)
+    
+    #<note>332466</note>
+    plot('HMA', hma_, color=Color.hex('#FF8D1E'))
+
+    #<note>335178</note>
+    output_parameter(HMA=hma_)Ç– 

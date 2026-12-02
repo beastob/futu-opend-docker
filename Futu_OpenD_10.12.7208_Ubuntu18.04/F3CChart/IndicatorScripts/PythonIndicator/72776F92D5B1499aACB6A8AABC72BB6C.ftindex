@@ -1,0 +1,32 @@
+
+ 72776F92D5B1499aACB6A8AABC72BB6Cš#<note>332464</note>
+indicator('CDP', '<name>211443</name>', True)
+
+def cdp():
+    #<note>332955</note>
+    ch = high().ref(1)
+    cl = low().ref(1)
+    cc = close().ref(1)
+    cdp_ = (ch + cl + cc) / 3
+    ah = cdp_ + ch - cl
+    al = cdp_ - ch + cl
+    nh = cdp_ * 2 - cl
+    nl = cdp_ * 2 - ch
+    return cdp_, ah, al, nh, nl
+
+
+#<note>332465</note>
+if __name__ == "__main__":
+    #<note>332919</note>
+    cdp_, ah, al, nh, nl = cdp()
+    
+    #<note>332466</note>
+    plot("CDP", cdp_, color=Color.hex('#FFAEC9'))
+    plot("AH", ah, color=Color.hex('#FFC90E'))
+    plot("AL", al, color=Color.hex('#0DAEE6'))
+    plot("NH", nh, color=Color.hex('#FF6060'))
+    plot("NL", nl, color=Color.hex('#00FF60'))
+
+    #<note>335178</note>
+    output_parameter(CDP=cdp_, AH=ah, AL=al, NH=nh, NL=nl)
+    °ó 

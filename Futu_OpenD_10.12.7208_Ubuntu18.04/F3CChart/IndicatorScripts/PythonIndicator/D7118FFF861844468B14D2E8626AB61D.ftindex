@@ -1,0 +1,34 @@
+
+ D7118FFF861844468B14D2E8626AB61DŠ#<note>332464</note>
+indicator('CKS', '<name>231841</name>', True)
+
+from fta import tr
+
+
+def cks(p=10, q=9, x=1):
+    #<note>332956</note>
+    atr1 = tr().smma(p)
+    first_high_stop = high().hhv(p) - x * atr1
+    first_low_stop = low().llv(p) + x * atr1
+    stop_short = first_high_stop.hhv(q)
+    stop_long = first_low_stop.llv(q)
+    return stop_short, stop_long
+
+
+#<note>332465</note>
+if __name__ == "__main__":
+    #<note>332918</note>
+    p = input_parameter("<param>211489</param>", 10)
+    q = input_parameter("<param>211489</param>", 9)
+    x = input_parameter("<param>211492</param>", 1)
+
+    #<note>332919</note>
+    stop_short, stop_long = cks(p, q, x)
+    
+    #<note>332466</note>
+    plot("STOP_SHORT", stop_short, color=Color.rgb(255, 100, 0))
+    plot("STOP_LONG", stop_long, color=Color.blue)
+
+    #<note>335178</note>
+    output_parameter(STOP_SHORT=stop_short, STOP_LONG=stop_long)
+    ¿– 

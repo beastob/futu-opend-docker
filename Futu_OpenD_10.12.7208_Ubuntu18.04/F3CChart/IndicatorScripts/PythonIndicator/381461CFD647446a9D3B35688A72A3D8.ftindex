@@ -1,0 +1,14 @@
+
+ 381461CFD647446a9D3B35688A72A3D8“#<note>332464</note>
+indicator('IV', '<name>211482</name>', False)
+
+from fmath import iv
+
+#<note>332465</note>
+if __name__ == "__main__":
+    #<note>332466</note>
+    plot("IV", iv(), color=Color.licyan)
+    
+    #<note>335178</note>
+    output_parameter(IMPVOLATILITY=iv())
+¼ó 

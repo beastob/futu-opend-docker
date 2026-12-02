@@ -1,0 +1,32 @@
+
+ 73E4EFF2D4F24b57B115A269EF54014FÀ#<note>332464</note>
+indicator('EMV', '<name>211438</name>', False)
+
+from fta import sma
+
+
+def emv(n=14, n1=9):
+    #<note>332964</note>
+    volume = ftool.iff(vol() == 0, 0, vol().sma(n) / vol())
+    mid = 100 * (high() + low() - ref(high() + low(), 1)) / (high() + low())
+    emv_ = sma(mid * volume * (high() - low()) / sma(high() - low(), n), n)
+    emva = emv_.sma(n1)
+    return emv_, emva
+
+
+#<note>332465</note>
+if __name__ == "__main__":
+    #<note>332918</note>
+    n = input_parameter("<param>211488</param>", 14)
+    n1 = input_parameter("<param>211488</param>", 9)
+
+    #<note>332919</note>
+    emv_, emva = emv(n, n1)
+    
+    #<note>332466</note>
+    plot('EMV', emv_, color=Color.hex('FFC90E'))
+    plot('EMVA', emva, color=Color.hex('0CAEE6'))
+    
+    #<note>335178</note>
+    output_parameter(EMV=emv_, EMVA=emva)
+¹ó 

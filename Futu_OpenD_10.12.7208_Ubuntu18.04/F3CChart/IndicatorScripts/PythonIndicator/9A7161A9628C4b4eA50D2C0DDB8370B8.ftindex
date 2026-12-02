@@ -1,0 +1,31 @@
+
+ 9A7161A9628C4b4eA50D2C0DDB8370B8Я#<note>332464</note>
+indicator('WMSR', '<name>211449</name>', False)
+
+
+def wmsr(n=14):
+    #<note>333089</note>
+    hhv = high().hhv(n)
+    llv = low().llv(n)
+    return -100 * (hhv - close()) / (hhv - llv)
+
+
+#<note>332465</note>
+if __name__ == "__main__":
+    #<note>332918</note>
+    n = input_parameter("<param>211489</param>", 14)
+
+    #<note>332919</note>
+    wmsr_ = wmsr(n)
+
+    #<note>332466</note>
+    plot("WMSR", wmsr_, color=Color.hex('0CAEE6'))
+    plot_hline('line1', 0)
+    plot_hline('line2', -20)
+    plot_hline('line3', -40)
+    plot_hline('line4', -80)
+    plot_hline('line5', -100)
+            
+    #<note>335178</note>
+    output_parameter(WR=wmsr_)
+бу 

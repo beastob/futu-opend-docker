@@ -1,0 +1,29 @@
+
+ C8E1C9E9E0EA46e5A0C721465E32E264‡#<note>332464</note>
+indicator('RCCD', '<name>211466</name>', False)
+
+
+def rccd(m=59, p1=21, p2=28):
+    #<note>341785</note>
+    rc_ = close() / close().ref(m)
+    arc = rc_.ref(1).smma(m, 1)
+    dif = arc.ref(1).sma(p1) - arc.ref(1).sma(p2)
+    return dif, dif.smma(m, 1)
+
+
+#<note>332465</note>
+if __name__ == "__main__":
+    #<note>332918</note>
+    m = input_parameter("<param>211489</param>", 59)
+    p1 = input_parameter("<param>211488</param>", 21)
+    p2 = input_parameter("<param>211488</param>", 28)
+    
+    #<note>332919</note>
+    dif, rccd_ = rccd(m, p1, p2)
+    
+    #<note>332466</note>
+    plot("DIF", dif, color=Color.hex("#FF8D1E"))
+    plot("RCCD", rccd_, color=Color.hex("#0CAEE6"))
+    
+    #<note>335178</note>
+    output_parameter(DIF=dif, RCCD=rccd_)Îó 

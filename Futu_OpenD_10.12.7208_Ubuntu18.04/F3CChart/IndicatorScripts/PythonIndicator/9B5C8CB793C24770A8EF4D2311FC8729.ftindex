@@ -1,0 +1,34 @@
+
+ 9B5C8CB793C24770A8EF4D2311FC8729ÿ#<note>332464</note>
+indicator('SRDM', '<name>211473</name>', False)
+
+from ftool import iff
+
+
+def srdm(p=30):
+    #<note>341803</note>
+    hl_sum = high() + low()
+    hl_sum_ref = high().ref(1) + low().ref(1)
+    dmz = iff(hl_sum <= hl_sum_ref, 0, max(abs(high() - high().ref(1)), abs(low() - low().ref(1))))
+    dmf = iff(hl_sum >= hl_sum_ref, 0, max(abs(high() - high().ref(1)), abs(low() - low().ref(1))))
+    admz = dmz.sma(10)
+    admf = dmf.sma(10)
+    srdm_ = iff(admz > admf, (admz - admf) / admz, iff(admz == admf, 0, (admz - admf) / admf))
+    asrdm = srdm_.smma(p, 1)
+    return srdm_, asrdm
+
+
+#<note>332465</note>
+if __name__ == "__main__":
+    #<note>332918</note>
+    p = input_parameter("<param>211488</param>", 30)
+
+    #<note>332919</note>
+    srdm_, asrdm = srdm(p)
+
+    #<note>332466</note>
+    plot('SRDM', srdm_, color=Color.hex('FF8D1E'))
+    plot('ASRDM', asrdm, color=Color.hex('0CAEE6'))
+
+    #<note>335178</note>
+    output_parameter(SRDM=srdm_, ASRDM=asrdm)”Û 

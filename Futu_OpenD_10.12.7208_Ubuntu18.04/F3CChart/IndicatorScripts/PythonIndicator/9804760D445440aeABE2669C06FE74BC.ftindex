@@ -1,0 +1,29 @@
+
+ 9804760D445440aeABE2669C06FE74BCý#<note>332464</note>
+indicator('MICD', '<name>211464</name>', False)
+
+
+def micd(p=3, m1=10, m2=20):
+    #<note>341779</note>
+    mi = close() - close().ref(1)
+    ami = mi.smma(p, 1)
+    dif = ami.ref(1).sma(m1) - ami.ref(1).sma(m2)
+    return dif, dif.smma(10, 1)
+
+
+#<note>332465</note>
+if __name__ == "__main__":
+    #<note>332918</note>
+    p = input_parameter("<param>211489</param>", 3)
+    m1 = input_parameter("<param>211488</param>", 10)
+    m2 = input_parameter("<param>211488</param>", 20)
+    
+    #<note>332919</note>
+    dif, micd_ = micd(p, m1, m2)
+    
+    #<note>332466</note>
+    plot("DIF", dif, color=Color.hex("#FF8D1E"))
+    plot("MICD", micd_, color=Color.hex("#0CAEE6"))
+    
+    #<note>335178</note>
+    output_parameter(DIF=dif, MICD=micd_)Äó 

@@ -1,0 +1,28 @@
+
+ B5CF7C38DA494550B1E933A7C831581Cš#<note>332464</note>
+indicator('TEMA', '<name>225393</name>', True)
+
+
+
+def tema(n=9):
+    #<note>341808</note>
+    ema1 = close().ema(n)
+    ema2 = ema1.ema(n)
+    ema3 = ema2.ema(n)
+    tema_ = 3 * (ema1 - ema2) + ema3
+    return tema_
+
+
+#<note>332465</note>
+if __name__ == "__main__":
+    #<note>332918</note>
+    n = input_parameter("<param>211493</param>", 9)
+
+    #<note>332919</note>
+    tema_ = tema(n)
+
+    #<note>332466</note>
+    plot('TEMA', tema_, color=Color.yellow)
+
+    #<note>335178</note>
+    output_parameter(TEMA=tema_)‡á 

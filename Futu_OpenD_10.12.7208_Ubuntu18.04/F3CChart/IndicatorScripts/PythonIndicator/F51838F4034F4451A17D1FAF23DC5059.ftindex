@@ -1,0 +1,29 @@
+
+ F51838F4034F4451A17D1FAF23DC5059˜#<note>332464</note>
+indicator("AO", "<name>231820</name>", False)
+
+from ftool import iff
+
+
+def ao(p1=5, p2=34):
+    #<note>341581</note>
+    m = (high() + low()) / 2
+    ao_ = m.sma(p1) - m.sma(p2)
+    return ao_
+
+
+#<note>332465</note>
+if __name__ == "__main__":
+    #<note>332918</note>
+    p1 = input_parameter("<param>211978</param>", 5)
+    p2 = input_parameter("<param>211976</param>", 34)
+
+    #<note>332919</note>
+    ao_ = ao(p1, p2)
+    
+    #<note>332466</note> 
+    color_seq = iff(ao_ >= ao_.ref(1), Color.red, Color.green)
+    plot_stickline("AO", ~ao_.is_na(), 0, ao_, color=color_seq, width=1)
+
+    #<note>335178</note>
+    output_parameter(AO=ao_)ª– 

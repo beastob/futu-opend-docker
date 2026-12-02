@@ -1,0 +1,28 @@
+
+ 4D8B5307F4954cd8953F7307CB33DB3A”#<note>332464</note>
+indicator('ARBR', '<name>211435</name>', False)
+
+from fmath import sum
+
+
+def arbr(n=26):
+    #<note>332917</note>
+    ar = sum(high() - open(), n) / sum(open() - low(), n) * 100
+    br = sum(max(0, high() - close(1)), n) / sum(max(0, close(1) - low()), n) * 100
+    return ar, br
+
+
+#<note>332465</note>
+if __name__ == "__main__":
+    #<note>332918</note>
+    n = input_parameter("<param>211489</param>", 26)
+
+    #<note>332919</note>
+    ar, br = arbr(n)
+    
+    #<note>332466</note>
+    plot("AR", ar, color=Color.hex("#FF8D1E"))
+    plot("BR", br, color=Color.hex("#0CAEE6"))
+
+    #<note>335178</note>
+    output_parameter(AR=ar, BR=br)¨ó 

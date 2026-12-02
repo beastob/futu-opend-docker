@@ -1,0 +1,14 @@
+
+ 827E23CD292E47b78C1BFEAC769B5C2Bµ#<note>332464</note>
+indicator("OPT_OIPCR", "<name>280338</name>", False)
+
+from fderivative import option_oi_pcr
+
+
+#<note>332465</note>
+if __name__ == "__main__":
+    #<note>332919</note>
+    opt_pcr_oi = option_oi_pcr()
+
+    #<note>332466</note>
+    plot("OPT_PCR_OI", opt_pcr_oi, color=Color.hex("#FF8080")) Ž 

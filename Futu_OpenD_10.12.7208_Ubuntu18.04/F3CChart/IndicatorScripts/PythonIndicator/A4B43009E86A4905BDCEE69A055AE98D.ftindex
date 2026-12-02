@@ -1,0 +1,30 @@
+
+ A4B43009E86A4905BDCEE69A055AE98DÕ#<note>332464</note>
+indicator('MASS', '<name>225394</name>', False)
+
+from fmath import sum
+
+
+def mass(n=9, m=10):
+    #<note>341777</note>
+    span = high() - low()
+    ema1 = span.ema(n)
+    ema2 = ema1.ema(n)
+    mi = sum(ema1 / ema2, m)
+    return mi
+
+
+#<note>332465</note>
+if __name__ == "__main__":
+    #<note>332918</note>
+    n = input_parameter("<param>211493</param>", 9)
+    m = input_parameter("<param>211489</param>", 10)
+
+    #<note>332919</note>
+    mi = mass(n, m)
+
+    #<note>332466</note>
+    plot('MI', mi, color=Color.blue)
+
+    #<note>335178</note>
+    output_parameter(MI=mi)ˆá 

@@ -1,0 +1,25 @@
+
+ C1EFBA9B27854863BF87291EBDD4A735Î#<note>332464</note>
+indicator('NVOL', '<name>231831</name>', False)
+
+from fmath import sign
+
+
+def nvol():
+    #<note>333076</note>
+    nv = sign((close() - close().ref(1))) * vol()
+    return nv
+
+
+#<note>332465</note>
+if __name__ == "__main__":
+    #<note>332919</note>
+    nv = nvol()
+    
+    #<note>332466</note>
+    plot('NVOL', nv, color=Color.rgb(255, 100, 0, 255))
+    plot_hline('line1', 0)
+        
+    #<note>335178</note>
+    output_parameter(NV=nv)
+µ– 

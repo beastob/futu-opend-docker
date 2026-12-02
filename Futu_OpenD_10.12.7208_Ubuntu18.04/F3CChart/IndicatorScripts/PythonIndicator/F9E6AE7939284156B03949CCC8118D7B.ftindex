@@ -1,0 +1,25 @@
+
+ F9E6AE7939284156B03949CCC8118D7BК#<note>332464</note>
+indicator('VWAP', '<name>211484</name>', True)
+
+from ftool import iff
+
+
+def vwap():
+    #<note>333088</note>
+    avg_price = (total_amount() / total_vol()).replace_na(0)
+    vwap_ = iff(avg_price == 0, (close() + high() + low()) / 3, avg_price)
+    return vwap_
+
+
+#<note>332465</note>
+if __name__ == "__main__":
+    #<note>332919</note>
+    vwap_ = vwap()
+    
+    #<note>332466</note>
+    plot("VWAP", vwap_, color=Color.yellow)
+            
+    #<note>335178</note>
+    output_parameter(VWAP=vwap_)
+ау 

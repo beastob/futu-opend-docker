@@ -1,0 +1,39 @@
+
+ C7D924FC68334ba4BF708D6A8DFBE883Æ#<note>332464</note>
+indicator('KDJ', '<name>211431</name>', False)
+
+from fta import llv, hhv
+
+
+def kdj(n=9, m1=3, m2=3):
+    #<note>333036</note>
+    rsv = (close() - llv(low(), n)) / (hhv(high(), n) - llv(low(), n)) * 100
+    k = rsv.smma(m1, 1)
+    d = k.smma(m2, 1)
+    j = 3 * k - 2 * d
+    return k, d, j
+
+
+#<note>332465</note>
+if __name__ == "__main__":
+    #<note>332918</note>
+    n = input_parameter("<param>211489</param>", 9)
+    m1 = input_parameter("<param>211488</param>", 3)
+    m2 = input_parameter("<param>211488</param>", 3)
+
+    #<note>332919</note>
+    k, d, j = kdj(n, m1, m2)
+
+    #<note>332466</note>
+    plot("K", k, color=Color.hex("#FF8D1E"))
+    plot("D", d, color=Color.hex("#0CAEE6"))
+    plot("J", j, color=Color.hex("#E970DC"))
+    plot_hline('line1', 0)
+    plot_hline('line2', 20)
+    plot_hline('line3', 50)
+    plot_hline('line4', 80)
+    plot_hline('line5', 100)
+    
+    #<note>335178</note>
+    output_parameter(K=k, D=d, J=j)
+¾ó 

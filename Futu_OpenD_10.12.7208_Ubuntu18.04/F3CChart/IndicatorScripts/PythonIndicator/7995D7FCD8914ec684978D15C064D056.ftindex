@@ -1,0 +1,26 @@
+
+ 7995D7FCD8914ec684978D15C064D056ó#<note>332464</note>
+indicator('MTM', '<name>211445</name>', False)
+
+def mtm(n=12, m=6):
+    #<note>341780</note>
+    mtm_ = close() - close().ref(n)
+    mtmma = mtm_.sma(m)
+    return mtm_, mtmma
+
+
+#<note>332465</note>
+if __name__ == "__main__":
+    #<note>332918</note>
+    n = input_parameter("<param>211489</param>", 12)
+    m = input_parameter("<param>211488</param>", 6)
+
+    #<note>332919</note>
+    mtm_, mtmma = mtm(n, m)
+
+    #<note>332466</note>
+    plot('MTM', mtm_, color=Color.hex('0CAEE6'))
+    plot('MTMMA', mtmma, color=Color.hex('FF8D1E'))
+
+    #<note>335178</note>
+    output_parameter(MTM=mtm_, MTMMA=mtmma)Æó 

@@ -1,0 +1,25 @@
+
+ 33F112988A734b6487DBC00671DD538Dˆ#<note>332464</note>
+indicator('CVLT', '<name>225389</name>', False)
+
+
+def cvlt(length=10, roc_length=12):
+    #<note>341762</note>
+    rema = (high() - low()).ema(length)
+    return (rema - rema.ref(roc_length)) / rema.ref(roc_length) * 100
+
+
+#<note>332465</note>
+if __name__ == "__main__":
+    #<note>332918</note>
+    length = input_parameter("<param>211488</param>", 10)
+    roc_length = input_parameter("<param>211489</param>", 12)
+    
+    #<note>332919</note>
+    cvlt_ = cvlt(length, roc_length)
+    
+    #<note>332466</note>
+    plot("CVLT", cvlt_, color=Color.hex("#FF8D1E"))
+    
+    #<note>335178</note>
+    output_parameter(CVLT=cvlt_)ƒá 

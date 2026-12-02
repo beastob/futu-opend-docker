@@ -1,0 +1,25 @@
+
+ 27D0F18D80454bbeA7556C4879EBF6D9í#<note>332464</note>
+indicator('VOLAT', '<name>211476</name>', False)
+
+from fmath import volat
+
+
+def volat_(n=20):
+    #<note>341825</note>
+    return volat(close(), n) * 100
+
+
+#<note>332465</note>
+if __name__ == "__main__":
+    #<note>332918</note>
+    n = input_parameter("<param>211489</param>", 20)
+
+    #<note>332919</note>
+    hv = volat_(n)
+    
+    #<note>332466</note>
+    plot("VOLAT", hv, color=Color.hex("0080FF"))
+
+    #<note>335178</note>
+    output_parameter(HISTORICALVOLAT=hv)Ùó 

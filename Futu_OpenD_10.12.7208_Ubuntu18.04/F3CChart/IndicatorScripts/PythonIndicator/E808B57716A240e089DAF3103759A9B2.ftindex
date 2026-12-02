@@ -1,0 +1,37 @@
+
+ E808B57716A240e089DAF3103759A9B2ь#<note>332464</note>
+indicator('SI', '<name>225388</name>', False)
+
+from ftool import iff
+
+
+def si(n=3):
+    #<note>341824</note>
+    a = abs(high() - close().ref(1))
+    b = abs(low() - close().ref(1))
+    c = high() - low()
+    d = abs(close().ref(1) - open().ref(1))
+    e = close() - close().ref(1)
+    f = close() - open()
+    g = close().ref(1) - open().ref(1)
+    x = e + 0.5 * f + 0.25 * g
+    k = max(a, b)
+    max_abc = max(k, c)
+    r = iff(a == max_abc, a - 0.5 * b + 0.25 * d, iff(b == max_abc, b - 0.5 * a + 0.25 * d, c + 0.25 * d))
+    si_ = (50 * x * k) / (r * n)
+    return si_
+
+
+#<note>332465</note>
+if __name__ == "__main__":
+    #<note>332918</note>
+    n = input_parameter("<param>225406</param>", 3)
+    
+    #<note>332919</note>
+    si_ = si(n)
+    
+    #<note>332466</note>
+    plot("SI", si_)
+    
+    #<note>335178</note>
+    output_parameter(SI=si_)Вс 

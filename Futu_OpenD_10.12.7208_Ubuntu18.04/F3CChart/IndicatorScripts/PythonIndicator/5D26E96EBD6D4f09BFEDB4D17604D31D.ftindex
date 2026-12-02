@@ -1,0 +1,57 @@
+
+ 5D26E96EBD6D4f09BFEDB4D17604D31Dˆ#<note>332464</note>
+indicator("CYC", "<name>211480</name>", False)
+
+from ftool import iff
+import math
+
+
+def cyc(p1=5, p2=13, p3=34):
+    #<note>341763</note>
+    jjj = iff(vol() > 1, amount() / vol(), ref(close(), 1))
+    ddd = (high() < 0.01) | (low() < 0.01)
+    jjjt = iff(ddd, True, (jjj < high() + 0.01) & (jjj > (low() - 0.01)))
+
+    cyc1 = iff(jjjt,amount().ema(p1) / vol().ema(p1), ((high() + low() + close()) / 3).ema(p1))
+    cyc2 = iff(jjjt, amount().ema(p2) / vol().ema(p2), ((high() + low() + close()) / 3).ema(p2))
+    cyc3 = iff(jjjt, amount().ema(p3) / vol().ema(p3), ((high() + low() + close()) / 3).ema(p3))
+
+    vol_list = list(vol())
+    x_list = list(amount() / vol() )
+    w_list = list(vol() / capital())
+    data_len = len(close())
+
+    dma_result = close()
+    for i in range(data_len):
+        if i == 0:
+            dma_result[i] = x_list[i]
+        else:
+            m = min(w_list[i], 1)
+            if vol_list[i] == 0:
+                dma_result[i] = dma_result[i-1]
+            else:
+                dma_result[i] = dma_result[i-1] * (1 - m) + x_list[i] * m
+
+    dma_seq = close()
+    for i in range(data_len):
+        dma_seq[i] = dma_result[i]
+    cyc_inf = iff(jjjt, dma_seq, ((high() + low() + close()) / 3).ema(120))
+
+    return cyc1, cyc2, cyc3, cyc_inf
+
+
+#<note>332465</note>
+if __name__ == "__main__":
+    #<note>332918</note>
+    p1 = input_parameter("<param>211489</param>", 5)
+    p2 = input_parameter("<param>211489</param>", 13)
+    p3 = input_parameter("<param>211489</param>", 34)
+
+    #<note>332919</note>
+    cyc1, cyc2, cyc3, cyc_inf = cyc(p1, p2, p3)
+
+    #<note>332466</note> 
+    plot("CYC1", cyc1, color=Color.green)
+    plot("CYC2", cyc2, color=Color.yellow)
+    plot("CYC3", cyc3, color=Color.blue)
+    plot("CYCâˆž", cyc_inf, color=Color.red)²ó 

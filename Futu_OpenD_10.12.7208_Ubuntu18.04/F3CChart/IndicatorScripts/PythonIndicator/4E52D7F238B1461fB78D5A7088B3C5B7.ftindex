@@ -1,0 +1,27 @@
+
+ 4E52D7F238B1461fB78D5A7088B3C5B7Œ#<note>332464</note>
+indicator('HADIFF', '<name>231844</name>', False)
+
+def hadiff(n=3):
+    #<note>341772</note>
+    hac = (open() + high() + low() + close()) / 4
+    hao = hac.ref(1).tma(0.5, 0.5)
+    hadiff_ = hac - hao
+    hadma = hadiff_.sma(n)
+    return hadiff_, hadma
+
+
+#<note>332465</note>
+if __name__ == "__main__":
+    #<note>332918</note>
+    n = input_parameter("<param>211488</param>", 3)
+
+    #<note>332919</note>
+    hadiff_, hadma = hadiff(n)
+
+    #<note>332466</note>
+    plot("HADIFF", hadiff_, color=Color.blue)
+    plot("HADMA", hadma, color=Color.yellow)
+
+    #<note>335178</note>
+    output_parameter(HADIFF=hadiff_, HADMA=hadma)Â– 

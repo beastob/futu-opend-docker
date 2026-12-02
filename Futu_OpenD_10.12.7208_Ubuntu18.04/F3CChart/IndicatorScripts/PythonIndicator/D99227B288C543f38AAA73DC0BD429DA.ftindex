@@ -1,0 +1,63 @@
+
+ D99227B288C543f38AAA73DC0BD429DA¥#<note>332464</note>
+indicator('RCI', '<name>267530</name>', False)
+
+import math
+
+
+def rci(n):
+    #<note>341786</note>
+    data_len = len(close())
+    if data_len == 0:
+        return close()
+
+    close_list = list(close())
+    rci_result = [math.nan] * data_len
+
+    for i in range(n - 1, data_len):
+        prices = close_list[i - n + 1:i + 1]
+
+        time_ranks = list(range(1, n + 1))[::-1]
+
+        price_values = prices.copy()
+        price_values.sort(reverse=True)
+        price_rank_dict = {}
+        for j in range(len(price_values)):
+            price_rank_dict[price_values[j]] = price_rank_dict.get(price_values[j], []) + [j + 1]
+        price_ranks = [sum(price_rank_dict[price]) / len(price_rank_dict[price]) for price in prices]
+
+        sum_d_squared = 0.0
+        for k in range(n):
+            rd = price_ranks[k] - time_ranks[k]
+            sum_d_squared += rd * rd
+
+        if n > 1:
+            rci_value = (1 - 6 * sum_d_squared / (n * (n * n - 1))) * 100
+            rci_result[i] = rci_value
+
+    rci_seq = close()
+    for i in range(data_len):
+        rci_seq[i] = rci_result[i]
+
+    return rci_seq
+
+
+#<note>332465</note>
+if __name__ == "__main__":
+    #<note>332918</note>
+    n1 = input_parameter("<param>267953</param>", 5)
+    n2 = input_parameter("<param>267954</param>", 25)
+    n3 = input_parameter("<param>267955</param>", 50)
+
+    #<note>332919</note>
+    rci1 = rci(n1)
+    rci2 = rci(n2)
+    rci3 = rci(n3)
+
+    #<note>332466</note>
+    plot('RCI1', rci1, color=Color.hex('FF8D1E'))
+    plot('RCI2', rci2, color=Color.hex('0CAEE6'))
+    plot('RCI3', rci3, color=Color.hex('E970DC'))
+
+    #<note>335178</note>
+    output_parameter(RCI1=rci1, RCI2=rci2, RCI3=rci3)‹ª 

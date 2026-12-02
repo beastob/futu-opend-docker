@@ -1,0 +1,24 @@
+
+ 71D0323DAED84055BCEA9B0A1E6099AF·#<note>332464</note>
+indicator('OBV', '<name>211477</name>', False)
+
+from ftool import iff
+
+
+def obv():
+    #<note>341579</note>
+    va = iff(close() > ref(close(), 1), vol(), iff(close() < ref(close(), 1), -vol(), 0))
+    obv_ = sum(va, 0)
+    return obv_
+
+
+#<note>332465</note>
+if __name__ == "__main__":
+    #<note>332919</note>
+    obv_ = obv()
+
+    #<note>332466</note>
+    plot("OBV", obv_, color=Color.hex("#FFC90E"))
+
+    #<note>335178</note>
+    output_parameter(OBV=obv_)»Û 

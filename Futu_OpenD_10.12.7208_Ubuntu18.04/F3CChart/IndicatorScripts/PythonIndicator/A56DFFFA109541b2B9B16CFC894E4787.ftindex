@@ -1,0 +1,29 @@
+
+ A56DFFFA109541b2B9B16CFC894E4787ƒ#<note>332464</note>
+indicator('MFI', '<name>211479</name>', False)
+
+from ftool import iff
+
+
+def mfi(n=14):
+    #<note>333058</note>
+    typ = (high() + low() + close()) / 3
+    v1 = sum(iff(typ > typ.ref(1), typ * vol(), 0), n) / sum(iff(typ < typ.ref(1), typ * vol(), 0), n)
+    mfi_ = 100 - (100 / (1 + v1))
+    return mfi_
+
+
+#<note>332465</note>
+if __name__ == "__main__":
+    #<note>332918</note>
+    N = input_parameter("<param>211489</param>", 14)
+
+    #<note>332919</note>
+    mfi_ = mfi(N)
+    
+    #<note>332466</note>
+    plot('MFI', mfi_, color=Color.hex('FF8D1E'))
+        
+    #<note>335178</note>
+    output_parameter(MFI=mfi_)
+Âó 

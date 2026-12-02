@@ -1,0 +1,31 @@
+
+ C9CF28DF13A8494f8312EB4E308F7F92ø#<note>332464</note>
+indicator('DBCD', '<name>211470</name>', False)
+
+
+def dbcd(p=5, n=16, w=76):
+    #<note>341764</note>
+    ma_p = close().sma(p)
+    bias = (close() - ma_p) / ma_p
+    dif = bias - bias.ref(n)
+    dbcd_ = dif.smma(w, 1)
+    mm = dbcd_.sma(5)
+    return dbcd_, mm
+
+
+#<note>332465</note>
+if __name__ == "__main__":
+    #<note>332918</note>
+    p = input_parameter("<param>211488</param>", 5)
+    n = input_parameter("<param>211489</param>", 16)
+    w = input_parameter("<param>211488</param>", 76)
+
+    #<note>332919</note>
+    dbcd_, mm = dbcd(p, n, w)
+
+    #<note>332466</note>
+    plot('DBCD', dbcd_, color=Color.hex('FF8D1E'))
+    plot('MM', mm, color=Color.hex('0CAEE6'))
+
+    #<note>335178</note>
+    output_parameter(DBCD=dbcd_, MM=mm)³ó 

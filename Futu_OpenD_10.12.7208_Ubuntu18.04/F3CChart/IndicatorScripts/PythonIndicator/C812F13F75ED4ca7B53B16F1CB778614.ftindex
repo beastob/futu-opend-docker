@@ -1,0 +1,25 @@
+
+ C812F13F75ED4ca7B53B16F1CB778614ï#<note>332464</note>
+indicator('DEMA', '<name>225392</name>', True)
+ 
+def dema(n=9):
+    #<note>341766</note>
+    e1 = close().ema(n)
+    e2 = e1.ema(n)
+    dema_ = 2 * e1 - e2
+    return dema_
+
+
+#<note>332465</note>
+if __name__ == "__main__":
+    #<note>332918</note>
+    n = input_parameter("<param>211493</param>", 9)
+
+    #<note>332919</note>
+    dema_ = dema(n)
+
+    #<note>332466</note>
+    plot("DEMA", dema_, color=Color.yellow)
+
+    #<note>335178</note>
+    output_parameter(DEMA=dema_)†á 

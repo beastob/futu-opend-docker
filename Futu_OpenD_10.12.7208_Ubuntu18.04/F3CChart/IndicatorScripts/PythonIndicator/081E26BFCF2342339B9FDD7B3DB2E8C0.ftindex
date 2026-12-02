@@ -1,0 +1,13 @@
+
+ 081E26BFCF2342339B9FDD7B3DB2E8C0’#<note>332464</note>
+indicator('AMOUNT', '<name>211478</name>', False)
+
+
+#<note>332465</note>
+if __name__ == "__main__":
+    #<note>332466</note>
+    plot("AMOUNT", amount(), style=Line.histogram, linewidth=9)
+
+    #<note>335178</note>
+    output_parameter(AMOUNT=amount())
+§ó 

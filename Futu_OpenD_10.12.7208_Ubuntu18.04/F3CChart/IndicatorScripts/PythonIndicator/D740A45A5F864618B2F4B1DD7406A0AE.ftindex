@@ -1,0 +1,26 @@
+
+ D740A45A5F864618B2F4B1DD7406A0AE½#<note>332464</note>
+indicator('CCI', '<name>211442</name>', False)
+
+def cci(n=14):
+    #<note>341758</note>
+    typ = (high() + low() + close()) / 3
+    typ_ma = typ.sma(n)
+    typ_avedev = typ.avedev(n)
+    cci_ = (typ - typ_ma) / (0.015 * typ_avedev)
+    return cci_
+
+
+#<note>332465</note>
+if __name__ == "__main__":
+    #<note>332918</note>
+    n = input_parameter("<param>211489</param>", 14)
+
+    #<note>332919</note>
+    cci_ = cci(n)
+
+    #<note>332466</note>
+    plot('CCI', cci_, color=Color.hex('0CAEE6'))
+
+    #<note>335178</note>
+    output_parameter(CCI=cci_)¯ó 

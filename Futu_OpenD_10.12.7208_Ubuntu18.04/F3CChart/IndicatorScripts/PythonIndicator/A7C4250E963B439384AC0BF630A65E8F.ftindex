@@ -1,0 +1,28 @@
+
+ A7C4250E963B439384AC0BF630A65E8F–#<note>332464</note>
+indicator('ATR', '<name>211465</name>', False)
+
+from fta import tr
+
+
+def atr(m=14):
+    #<note>332923</note>
+    atr_ = tr().sma(m)
+    return atr_
+
+
+#<note>332465</note>
+if __name__ == "__main__":
+    #<note>332918</note>
+    m = input_parameter("<param>211488</param>", 14)
+
+    #<note>332919</note>
+    atr_ = atr(m)
+
+    #<note>332466</note>
+    plot("TR", tr(), color=Color.hex("#FF8D1E"))
+    plot("ATR", atr_, color=Color.hex("#0CAEE6"))
+
+    #<note>335178</note>
+    output_parameter(TR1=tr(), ATR1=atr_)
+©ó 

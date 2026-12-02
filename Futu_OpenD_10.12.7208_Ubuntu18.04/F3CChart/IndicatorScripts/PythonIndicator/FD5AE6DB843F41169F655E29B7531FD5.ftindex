@@ -1,0 +1,25 @@
+
+ FD5AE6DB843F41169F655E29B7531FD5‘#<note>332464</note>
+indicator('HLVOL', '<name>231826</name>', False)
+
+
+def hlvol(n=9):
+    #<note>341773</note>
+    hld = high().hhv(n) - low().llv(n)
+    hlv_ = hld.ema(n) / close().ema(n) * 100
+    return hlv_
+
+
+#<note>332465</note>
+if __name__ == "__main__":
+    #<note>332918</note>
+    n = input_parameter("<param>211489</param>", 9)
+    
+    #<note>332919</note>
+    hlv_ = hlvol(n)
+    
+    #<note>332466</note>
+    plot("HLV", hlv_, color=Color.hex("FF8D1E"))
+    
+    #<note>335178</note>
+    output_parameter(HLV=hlv_)°– 

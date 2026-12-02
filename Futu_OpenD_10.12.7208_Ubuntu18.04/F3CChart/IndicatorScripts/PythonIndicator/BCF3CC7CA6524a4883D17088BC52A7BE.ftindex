@@ -1,0 +1,26 @@
+
+ BCF3CC7CA6524a4883D17088BC52A7BEÉ#<note>332464</note>
+indicator('OSC', '<name>211446</name>', False)
+
+def osc(n=20, m=6):
+    #<note>341782</note>
+    osc_ = 100 * (close() - close().sma(n))
+    oscema = osc_.ema(m)
+    return osc_, oscema
+
+
+#<note>332465</note>
+if __name__ == "__main__":
+    #<note>332918</note> 
+    n = input_parameter("<param>211488</param>", 20)
+    m = input_parameter("<param>211488</param>", 6)
+
+    #<note>332919</note>
+    osc_, oscema = osc(n, m)
+
+    #<note>332466</note>
+    plot('OSC', osc_, color=Color.hex('0CAEE6'))
+    plot('OSCEMA', oscema, color=Color.hex('FF8D1E'))
+
+    #<note>335178</note>
+    output_parameter(OSC=osc_, OSCEMA=oscema)…Û 

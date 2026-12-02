@@ -1,0 +1,23 @@
+
+ 96D6E41009974308AB0BBDDDBECF0EF3О#<note>332464</note>
+indicator('RVOL', '<name>278496</name>', False)
+
+
+def rvol(n=14):
+    #<note>341791</note>
+    return vol() / ref(vol(), 1).sma(n)
+
+
+#<note>332465</note>
+if __name__ == "__main__":
+    #<note>332918</note>
+    n = input_parameter("<param>278498</param>", 14)
+
+    #<note>332919</note>
+    rvol_ = rvol(n)
+
+    #<note>332466</note>
+    plot("RVOL", rvol_, color=Color.hex("#007AE1"))
+
+    #<note>335178</note>
+    output_parameter(RVOL=rvol_)бя 

@@ -1,0 +1,30 @@
+
+ 0CD7D903D6764a5b9A7CD3FE282B018Dç#<note>332464</note>
+indicator('CHOP', '<name>231843</name>', False)
+
+from fmath import math_log
+from fta import tr
+
+
+def chop(n=14):
+    #<note>341759</note>
+    chop_ = 100 * math_log(tr().sma(n) * n / (high().hhv(n) - low().llv(n))) / math_log(n)
+    return chop_
+
+
+#<note>332465</note>
+if __name__ == "__main__":
+    #<note>332918</note>
+    n = input_parameter("<param>211489</param>", 14)
+
+    #<note>332919</note>
+    chop_ = chop(n)
+
+    #<note>332466</note>
+    plot("CHOP", chop_, color=Color.blue)
+    plot_hline('line1', 38.2)
+    plot_hline('line2', 50)
+    plot_hline('line3', 61.8)
+
+    #<note>335178</note>
+    output_parameter(CI=chop_)¡ñ 

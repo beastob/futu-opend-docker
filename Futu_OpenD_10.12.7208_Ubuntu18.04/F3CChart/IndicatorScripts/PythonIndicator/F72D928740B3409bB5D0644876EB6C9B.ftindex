@@ -1,0 +1,31 @@
+
+ F72D928740B3409bB5D0644876EB6C9Bè#<note>332464</note>
+indicator('BIAS', '<name>211441</name>', False)
+
+
+def bias(n):
+    #<note>341756</note>
+    man = close().sma(n)
+    bias_ = (close() - man) / man * 100
+    return bias_
+
+
+#<note>332465</note>
+if __name__ == "__main__":
+    #<note>332918</note>
+    n1 = input_parameter("<param>211489</param>", 6)
+    n2 = input_parameter("<param>211489</param>", 12)
+    n3 = input_parameter("<param>211489</param>", 24)
+
+    #<note>332919</note>
+    bias1 = bias(n1)
+    bias2 = bias(n2)
+    bias3 = bias(n3)
+
+    #<note>332466</note>
+    plot('BIAS1', bias1, color=Color.hex('0CAEE6'))
+    plot('BIAS2', bias2, color=Color.hex('FF8D1E'))
+    plot('BIAS3', bias3, color=Color.hex('F09FEC'))
+
+    #<note>335178</note>
+    output_parameter(BIAS1=bias1, BIAS2=bias2, BIAS3=bias3)≠Û 

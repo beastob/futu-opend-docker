@@ -1,0 +1,33 @@
+
+ 46EF0C82D6D149ecA0B29321D1373975Ε#<note>332464</note>
+indicator('VRSI', '<name>211475</name>', False)
+
+from fta import smma
+
+
+def vrsi(n=6):
+    #<note>341829</note>
+    vol_diff = vol() - vol().ref(1)
+    rsi = smma(max(vol_diff, 0), n, 1) / smma(abs(vol_diff), n, 1) * 100
+    return rsi
+
+
+#<note>332465</note>
+if __name__ == "__main__":
+    #<note>332918</note>
+    n1 = input_parameter("<param>211488</param>", 6)
+    n2 = input_parameter("<param>211488</param>", 12)
+    n3 = input_parameter("<param>211488</param>", 24)
+
+    #<note>332919</note>
+    rsi1 = vrsi(n1)
+    rsi2 = vrsi(n2)
+    rsi3 = vrsi(n3)
+
+    #<note>332466</note>
+    plot('VRSI1', rsi1, color=Color.hex('FF8D1E'))
+    plot('VRSI2', rsi2, color=Color.hex('0CAEE6'))
+    plot('VRSI3', rsi3, color=Color.hex('E970DC'))
+
+    #<note>335178</note>
+    output_parameter(RSI1=rsi1, RSI2=rsi2, RSI3=rsi3)ήσ 

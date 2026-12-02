@@ -1,0 +1,26 @@
+
+ D31911183F18442cA659D11C83B40B48è#<note>332464</note>
+indicator('AROON', '<name>231839</name>', False)
+
+
+def aroon(n=14):
+    #<note>341753</note>
+    aroon_up = (n - high().hhv_bars(n)) / n * 100
+    aroon_down = (n - low().llv_bars(n)) / n * 100
+    return aroon_up, aroon_down
+
+
+#<note>332465</note>
+if __name__ == "__main__":
+    #<note>332918</note>
+    n = input_parameter("<param>211489</param>", 14)
+
+    #<note>332919</note>
+    aroon_up, aroon_down = aroon(n)
+
+    #<note>332466</note>
+    plot("AROON_UP", aroon_up, color=Color.yellow)
+    plot("AROON_DOWN", aroon_down, color=Color.blue)
+
+    #<note>335178</note>
+    output_parameter(AROON_UP=aroon_up, AROON_DOWN=aroon_down)Ωñ 

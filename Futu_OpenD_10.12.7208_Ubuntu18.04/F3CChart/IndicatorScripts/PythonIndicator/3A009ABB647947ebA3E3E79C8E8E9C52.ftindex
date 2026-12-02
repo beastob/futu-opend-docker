@@ -1,0 +1,32 @@
+
+ 3A009ABB647947ebA3E3E79C8E8E9C52–#<note>332464</note>
+indicator("DJI>MA200", "<name>304240</name>", False)
+
+from fta import over_ma200, component_count
+
+
+def ma200(index):
+    #<note>347495</note>
+    #<note>347496</note>
+    a = over_ma200(index)
+    b = component_count(index)
+    
+    #<note>347497</note>
+    ma200_ = a / b
+    
+    return ma200_
+
+
+#<note>332465</note>
+if __name__ == "__main__":
+    #<note>332918</note>
+    index_name = input_parameter("index_name", "DJI")
+
+    #<note>332919</note>
+    ma200_ = ma200(index_name)
+
+    #<note>332466</note>
+    plot("MA200_DJI", ma200_, color=Color.ligreen, linewidth=1)
+    
+    #<note>335178</note>
+    output_parameter(MA200_DJI=ma200_)ºÉ 

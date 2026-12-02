@@ -1,0 +1,12 @@
+
+ 2C2825E4B89E44bdA8A1B4B82B12BC8Aá#<note>332464</note>
+indicator("TOR", "<name>211428</name>", False)
+
+
+#<note>332465</note>
+if __name__ == "__main__":
+    #<note>332919</note>
+    turnover_rate_= turnover_rate() * 100
+
+    #<note>332466</note>
+    plot('TOR', turnover_rate_, Color.hex('0CAEE6'))’Û 

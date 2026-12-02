@@ -1,0 +1,42 @@
+
+ 584240A5FB064493A7879FA229AB3786Ó	#<note>332464</note>
+indicator('DDI', '<name>211454</name>', False)
+
+from fmath import sum
+from ftool import iff
+
+
+def ddi(n=13, n1=30, m=10, m1=5):
+    #<note>341765</note>
+    dmz = iff((high() + low()) <= (high(1) + low(1)), 0, max(abs(high() - high(1)), abs(low() - low(1))))
+    dmf = iff((high() + low()) >= (high(1) + low(1)), 0, max(abs(high() - high(1)), abs(low() - low(1))))
+    
+    sum_dmz = sum(dmz, n)
+    sum_dmf = sum(dmf, n)
+    diz = sum_dmz / (sum_dmz + sum_dmf)
+    dif = sum_dmf / (sum_dmf + sum_dmz)
+    
+    ddi_ = diz - dif
+    addi = ddi_.smma(n1, m)
+    ad = addi.sma(m1)
+    return ddi_, addi, ad
+
+
+#<note>332465</note>
+if __name__ == "__main__":
+    #<note>332918</note>
+    n = input_parameter("<param>211489</param>", 13)
+    n1 = input_parameter("<param>211488</param>", 30)
+    m = input_parameter("<param>211488</param>", 10)
+    m1 = input_parameter("<param>211488</param>", 5)
+    
+    #<note>332919</note>
+    ddi_, addi, ad = ddi(n, n1, m, m1)
+    
+    #<note>332466</note>
+    plot("DDI", ddi_, color=Color.hex("FF8D1E"))
+    plot("ADDI", addi, color=Color.hex("0CAEE6"))
+    plot("AD", ad, color=Color.hex("E970DC"))
+    
+    #<note>335178</note>
+    output_parameter(DDI=ddi_, ADDI=addi, AD=ad)´ó 

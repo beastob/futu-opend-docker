@@ -1,0 +1,32 @@
+
+ 707C01526A08404cAF091263CA162302ÿ#<note>332464</note>
+indicator("ADD_DJI", "<name>304235</name>", False)
+
+from fta import rise_count, fall_count
+
+
+def add(index):
+    #<note>347487</note>
+    #<note>347488</note>
+    a = rise_count(index)
+    b = fall_count(index)
+    
+    #<note>347489</note>
+    add_ = a - b
+    
+    return add_
+
+
+#<note>332465</note>
+if __name__ == "__main__":
+    #<note>332918</note>
+    index_name = input_parameter("index_name", "DJI")
+
+    #<note>332919</note>
+    add_ = add(index_name)
+
+    #<note>332466</note>
+    plot("ADD_DJI", add_, color=Color.hex("#FF8D1E"), linewidth=1)
+    
+    #<note>335178</note>
+    output_parameter(ADD_DJI=add_)µÉ 

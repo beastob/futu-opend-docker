@@ -1,0 +1,34 @@
+
+ 303332DEFA5845109E588E204FFAA1E7Á#<note>332464</note>
+indicator('ADTM', '<name>211467</name>', False)
+
+from fmath import sum
+from ftool import iff
+
+
+def adtm(p=23, n=8):
+    #<note>341579</note>
+    dtm = iff(open() <= open().ref(1), 0, max(high() - open(), open() - open().ref(1)))
+    dbm = iff(open() >= open().ref(1), 0, max(open() - low(), open() - open().ref(1)))
+    stm = sum(dtm, p)
+    sbm = sum(dbm, p)
+    adtm_ = iff(stm > sbm, (stm - sbm) / stm, iff(stm == sbm, 0, (stm - sbm) / sbm))
+    adtm_ma = adtm_.sma(n)
+    return adtm_, adtm_ma
+
+
+#<note>332465</note>
+if __name__ == "__main__":
+    #<note>332918</note>
+    p = input_parameter("<param>211489</param>", 23)
+    n = input_parameter("<param>211488</param>", 8)
+
+    #<note>332919</note>
+    adtm_, adtm_ma = adtm(p, n)
+
+    #<note>332466</note>
+    plot('ADTM', adtm_, color=Color.hex('FF8D1E'))
+    plot('ADTM_MA', adtm_ma, color=Color.hex('0CAEE6'))
+
+    #<note>335178</note>
+    output_parameter(ADTM=adtm_, MA1=adtm_ma)¦ó 

@@ -1,0 +1,27 @@
+
+ E8C40CAA863B413dAACA483BBD51BB28·#<note>332464</note>
+indicator('TSF', '<name>231854</name>', True)
+
+
+def tsf(n1=9, n2=6):
+    #<note>341810</note>
+    y = close().forcast(n1)
+    sl = close().slope(n1)
+    tsf_ = y + sl * n2
+    return tsf_
+
+
+#<note>332465</note>
+if __name__ == "__main__":
+    #<note>332918</note>
+    n1 = input_parameter("<param>211489</param>", 9)
+    n2 = input_parameter("<param>231857</param>", 6)
+
+    #<note>332919</note>
+    tsf_ = tsf(n1, n2)
+    
+    #<note>332466</note>
+    plot("TSF", tsf_, color=Color.yellow)
+
+    #<note>335178</note>
+    output_parameter(TSF=tsf_)Ì– 

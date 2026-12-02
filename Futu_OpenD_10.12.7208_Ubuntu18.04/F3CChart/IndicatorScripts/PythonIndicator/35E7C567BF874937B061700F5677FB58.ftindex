@@ -1,0 +1,29 @@
+
+ 35E7C567BF874937B061700F5677FB58°#<note>332464</note>
+indicator('DPO', '<name>211474</name>', False)
+
+
+def dpo(n=20, m=6):
+    #<note>341579</note>
+    ma_n = close().sma(n)
+    ref_period = n // 2 + 1
+    dpo_ = close() - ma_n.ref(ref_period)
+    madpo = dpo_.sma(m)
+    return dpo_, madpo
+
+
+#<note>332465</note>
+if __name__ == "__main__":
+    #<note>332918</note>
+    n = input_parameter("<param>211489</param>", 20)
+    m = input_parameter("<param>211488</param>", 6)
+
+    #<note>332919</note>
+    dpo_, madpo = dpo(n, m)
+
+    #<note>332466</note>
+    plot('DPO', dpo_, color=Color.hex('FF8D1E'))
+    plot('MADPO', madpo, color=Color.hex('0CAEE6'))
+
+    #<note>335178</note>
+    output_parameter(DPO=dpo_, MADPO=madpo)·ó 

@@ -1,0 +1,39 @@
+
+ CB860D5444E24aa0B330B0859A36580DÙ#<note>332464</note>
+indicator("MCL", "<name>304246</name>", False)
+
+from fta import ema, rise_count, fall_count
+
+
+def mcl(n1=19, n2=39):
+    #<note>347498</note>
+    #<note>347499</note>
+    dif = rise_count("SPX") - fall_count("SPX")
+    
+    #<note>347500</note>
+    ema1 = ema(dif, n1)
+    ema2 = ema(dif, n2)
+    
+    #<note>347501</note>
+    mcl_ = ema1 - ema2
+    
+    return mcl_, ema1, ema2
+
+
+#<note>332465</note>
+if __name__ == "__main__":
+    #<note>332918</note>
+    n1 = input_parameter("n1", 19)
+    n2 = input_parameter("n2", 39)
+
+    #<note>332919</note>
+    mcl_, mamcl1, mamcl2 = mcl(n1, n2)
+
+    #<note>332466</note>
+    plot("MCL", mcl_, color=Color.blue)
+    plot("MAMCL1", mamcl1, color=Color.yellow)
+    plot("MAMCL2", mamcl2, color=Color.cyan)
+    plot_hline('zero', 0)
+    
+    #<note>335178</note>
+    output_parameter(MCL=mcl_, MAMCL1=mamcl1, MAMCL2=mamcl2)¿… 

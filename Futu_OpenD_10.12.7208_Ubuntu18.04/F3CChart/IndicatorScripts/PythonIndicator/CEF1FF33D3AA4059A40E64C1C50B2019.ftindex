@@ -1,0 +1,104 @@
+
+ CEF1FF33D3AA4059A40E64C1C50B2019é#<note>332464</note>
+indicator('SAR', '<name>211440</name>', True)
+
+from ftool import iff
+import math
+
+
+def sar(t=4, af=2, ep=20):
+    #<note>341792</note>
+    h = high()
+    l = low()
+    c = close()
+    o = open()
+    af = af / 100
+    ep = ep / 100
+    
+    #<note>341793</note>
+    data_len = len(c)
+    if data_len < t:
+        sar_result = [math.nan] * data_len
+        bullish_result = [math.nan] * data_len
+    else:
+        #<note>341794</note>
+        sar_result = [math.nan] * data_len
+        bullish_result = [math.nan] * data_len
+        highest = -math.inf
+        lowest = math.inf
+        
+        #<note>341795</note>
+        initial_sum = 0.0
+        for i in range(t):
+            initial_sum += c[i] - o[i]
+            highest = max(highest, h[i])
+            lowest = min(lowest, l[i])
+        
+        #<note>341796</note>
+        is_bullish = initial_sum >= 0
+        bullish_result[t-1] = is_bullish
+        sar_result[t-1] = lowest if is_bullish else highest
+        acc_af = af if is_bullish else -af
+        highest = h[t-1]
+        lowest = l[t-1]
+        
+        for i in range(t, data_len):
+            if is_bullish:
+                sar_result[i] = sar_result[i-1] + abs(acc_af) * (highest - sar_result[i-1])
+                sar_result[i] = min(sar_result[i], l[i-1], l[i-2])
+            else:
+                sar_result[i] = sar_result[i-1] + abs(acc_af) * (lowest - sar_result[i-1])
+                sar_result[i] = max(sar_result[i], h[i-1], h[i-2])
+
+            if h[i] > highest:
+                if is_bullish:
+                    acc_af = min(acc_af + af, ep)
+                highest = h[i]
+            if l[i] < lowest:
+                if not is_bullish:
+                    acc_af = max(acc_af - af, -ep)
+                lowest = l[i]
+
+            #<note>341797</note>
+            if is_bullish and sar_result[i] > l[i]:
+                is_bullish = False
+                bullish_result[i] = False
+                sar_result[i] = highest
+                acc_af = -af
+                highest = h[i]
+                lowest = l[i]
+            elif not is_bullish and sar_result[i] < h[i]:
+                is_bullish = True
+                bullish_result[i] = True
+                sar_result[i] = lowest
+                acc_af = af
+                highest = h[i]
+                lowest = l[i]
+            else:
+                bullish_result[i] = is_bullish
+        
+    #<note>341798</note>
+    sar_seq = close()
+    bullish_seq = close()
+    for i in range(data_len):
+        sar_seq[i] = sar_result[i]
+        bullish_seq[i] = bullish_result[i]
+    return sar_seq, bullish_seq
+
+
+#<note>332465</note>
+if __name__ == "__main__":
+    #<note>332918</note>
+    t = input_parameter("<param>211489</param>", 4)
+    af = input_parameter("<param>211983</param>", 2)
+    ep = input_parameter("<param>211984</param>", 20)
+    
+    #<note>332919</note>
+    sar_seq, bullish_seq = sar(t, af, ep)
+    
+    #<note>332466</note>
+    color_seq = iff(bullish_seq.ref(1)!=bullish_seq, Color.gray, iff(bullish_seq, Color.up, Color.down))
+    plot("SAR", sar_seq, color=color_seq, style=Line.circles)
+
+    #<note>335178</note>
+    output_parameter(BB=sar_seq)Ñó 

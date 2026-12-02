@@ -1,0 +1,14 @@
+
+ F074CBF2DB32441fBCDCD63707BE120Bå	#<note>332464</note>
+indicator('TOWER', '<name>231821</name>', False)
+
+
+#<note>332465</note>
+if __name__ == "__main__":
+    #<note>332466</note>
+    plot_stickline("CONTRISE", (close().ref(1) >= close().ref(2)) & (close() >= close().ref(1)), close(), close().ref(1), color=Color.red, width=1, dashed=False)
+    plot_stickline("REVDEC", (close().ref(1) >= close().ref(2)) & (close() < close().ref(1)), close().ref(1), max(close().ref(2), close()), color=Color.red, width=1, dashed=False)
+    plot_stickline("REVDECBK", (close().ref(1) >= close().ref(2)) & (close() < close().ref(1)) & (close() < close().ref(2)), close(), close().ref(2), color=Color.green, width=1, empty=False, dashed=False)
+    plot_stickline("CONTDEC", (close().ref(1) < close().ref(2)) & (close() < close().ref(1)), close(), close().ref(1), color=Color.green, width=1, empty=False, dashed=False)
+    plot_stickline("REVRISE", (close().ref(1) < close().ref(2)) & (close() >= close().ref(1)), close().ref(1), min(close().ref(2), close()), color=Color.green, width=1, empty=False, dashed=False)
+    plot_stickline("REVRISEBK", (close().ref(1) < close().ref(2)) & (close() >= close().ref(1)) & (close() >= close().ref(2)), close(), close().ref(2), color=Color.red, width=1, dashed=False)«– 

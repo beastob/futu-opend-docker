@@ -1,0 +1,30 @@
+
+ 7C8A65DF21EF47ae8CD2363C0E62B7ACè#<note>332464</note>
+indicator('BBW', '<name>231817</name>', False)
+
+def bbw(sd=20, width=2):
+    #<note>332953</note>
+    dis = close().stdp(sd)
+    mid = close().sma(sd)
+    upper = mid + width * dis
+    lower = mid - width * dis
+    bbw_ = (upper - lower) / mid
+    return bbw_
+
+
+#<note>332465</note>
+if __name__ == "__main__":
+    #<note>332918</note>
+    sd = input_parameter("<param>211489</param>", 20)
+    width = input_parameter("<param>211492</param>", 2)
+
+    #<note>332919</note>
+    bbw_ = bbw(sd, width)
+    
+    #<note>332466</note>
+    plot("BBW", bbw_, color=Color.hex('FF8D1E'))
+
+    #<note>335178</note>
+    output_parameter(BBW=bbw_)
+
+ßñ 

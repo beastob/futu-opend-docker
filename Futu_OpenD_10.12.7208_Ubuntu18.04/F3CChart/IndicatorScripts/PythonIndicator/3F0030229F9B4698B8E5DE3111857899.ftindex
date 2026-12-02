@@ -1,0 +1,28 @@
+
+ 3F0030229F9B4698B8E5DE3111857899¢#<note>332464</note>
+indicator('ROC', '<name>211472</name>', False)
+
+
+def roc(n=12, m=6):
+    #<note>341788</note>
+    close_ref = close().ref(n)
+    roc_ = (close() - close_ref) / close_ref * 100
+    rocma = roc_.sma(m)
+    return roc_, rocma
+
+
+#<note>332465</note>
+if __name__ == "__main__":
+    #<note>332918</note>
+    n = input_parameter("<param>211489</param>", 12)
+    m = input_parameter("<param>211488</param>", 6)
+
+    #<note>332919</note>
+    roc_, rocma = roc(n, m)
+
+    #<note>332466</note>
+    plot('ROC', roc_, color=Color.hex('FF8D1E'))
+    plot('ROCMA', rocma, color=Color.hex('0CAEE6'))
+
+    #<note>335178</note>
+    output_parameter(ROC=roc_, ROCMA=rocma)Ïó 

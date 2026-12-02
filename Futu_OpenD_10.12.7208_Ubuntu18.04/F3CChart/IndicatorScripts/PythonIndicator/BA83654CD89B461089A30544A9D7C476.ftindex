@@ -1,0 +1,27 @@
+
+ BA83654CD89B461089A30544A9D7C476ý#<note>332464</note>
+indicator('EWO', '<name>231824</name>', False)
+
+from ftool import iff
+
+
+def ewo(n1=5, n2=34):
+    #<note>341579</note>
+    return close().ema(n1) - close().ema(n2)
+
+
+#<note>332465</note>
+if __name__ == "__main__":
+    #<note>332918</note>
+    n1 = input_parameter("<param>211978</param>", 5)
+    n2 = input_parameter("<param>211976</param>", 34)
+    
+    #<note>332919</note>
+    ewo_ = ewo(n1, n2)
+    
+    #<note>332466</note>
+    color_seq = iff(ewo_ >= 0, Color.up, Color.down)
+    plot("EWO", ewo_, style=Line.histogram, color=color_seq, linewidth=1)
+    
+    #<note>335178</note>
+    output_parameter(EWO=ewo_)®– 

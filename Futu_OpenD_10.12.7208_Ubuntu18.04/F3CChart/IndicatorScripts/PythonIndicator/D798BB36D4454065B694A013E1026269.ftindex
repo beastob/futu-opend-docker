@@ -1,0 +1,25 @@
+
+ D798BB36D4454065B694A013E1026269ÿ#<note>332464</note>
+indicator('VROC', '<name>211471</name>', False)
+
+
+def vroc(m=12):
+    #<note>341828</note>
+    vol_ref = vol().ref(m)
+    vroc_ = (vol() - vol_ref) / vol_ref * 100
+    return vroc_
+
+
+#<note>332465</note>
+if __name__ == "__main__":
+    #<note>332918</note>
+    m = input_parameter("<param>211489</param>", 12)
+
+    #<note>332919</note>
+    vroc_ = vroc(m)
+
+    #<note>332466</note>
+    plot('VROC', vroc_, color=Color.hex('FF8D1E'))
+
+    #<note>335178</note>
+    output_parameter(VROC=vroc_)έσ 

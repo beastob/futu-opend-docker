@@ -1,0 +1,34 @@
+
+ 1FFB995FC63840ab94BBE35B1AA28339ä#<note>332464</note>
+indicator('ALLIGAT', '<name>225390</name>', True)
+
+
+def alligat(len=13):
+    #<note>341580</note>
+    nn = (high() + low()) / 2
+    line = nn.smma(len, 1)
+    return line
+
+
+#<note>332465</note>
+if __name__ == "__main__":
+    #<note>332918</note>
+    jaw_len = input_parameter("<param>225397</param>", 13)
+    jaw_ref = input_parameter("<param>225398</param>", 8)
+    teeth_len = input_parameter("<param>225398</param>", 8)
+    teeth_ref = input_parameter("<param>225400</param>", 5)
+    lip_len = input_parameter("<param>225401</param>", 5)
+    lip_ref = input_parameter("<param>225401</param>", 3)
+
+    #<note>332919</note>
+    jaw = alligat(jaw_len)
+    teeth = alligat(teeth_len)
+    lip = alligat(lip_len)
+
+    #<note>332466</note>
+    plot("JAW", jaw, color=Color.blue, ref=jaw_ref)
+    plot("TEETH", teeth, color=Color.red, ref=teeth_ref)
+    plot("LIP", lip, color=Color.green, ref=lip_ref)
+
+    #<note>335178</note>
+    output_parameter(JAW=jaw, TEETH=teeth, LIP=lip)„á 

@@ -1,0 +1,34 @@
+
+ 0A34BB6AB8924cd193B60D585BDD066A¢#<note>332464</note>
+indicator('PSY', '<name>211447</name>', False)
+
+from ftool import count
+
+
+def psy(n=12, m=6):
+    #<note>333078</note>
+    psy_ = count(close() > close().ref(1), n) / n * 100
+    psyma = psy_.sma(m)
+    return psy_, psyma
+
+
+#<note>332465</note>
+if __name__ == "__main__":
+    #<note>332918</note>
+    n = input_parameter("<param>211489</param>", 12)
+    m = input_parameter("<param>211488</param>", 6)
+
+    #<note>332919</note>
+    psy_, psyma = psy(n, m)
+    
+    #<note>332466</note>
+    plot('PSY', psy_, color=Color.hex('0CAEE6'))
+    plot('PSYMA', psyma, color=Color.hex('FF8D1E'))
+    plot_hline('line1', 10)
+    plot_hline('line2', 25)
+    plot_hline('line3', 75)
+    plot_hline('line4', 90)
+            
+    #<note>335178</note>
+    output_parameter(PSY=psy_, PSYMA=psyma)
+Ìó 

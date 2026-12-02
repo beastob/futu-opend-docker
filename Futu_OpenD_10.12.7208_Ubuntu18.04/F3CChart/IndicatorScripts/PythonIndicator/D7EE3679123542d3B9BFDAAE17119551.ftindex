@@ -1,0 +1,39 @@
+
+ D7EE3679123542d3B9BFDAAE17119551É#<note>332464</note>
+indicator('DMI', '<name>211444</name>', False)
+
+from ftool import iff
+
+
+def dmi(m=6, n=14):
+    #<note>332961</note>
+    tr1 = sum(max(high() - low(), abs(high() - close(1)), abs(low() - close(1))), n)
+    hd = high() - high(1)
+    ld = low(1) - low()
+    dmp = sum(iff((hd > 0) & (hd > ld), hd, 0), n)
+    dmm = sum(iff((ld > 0) & (ld > hd), ld, 0), n)
+    pdi = dmp * 100 / tr1
+    mdi = dmm * 100 / tr1
+    adx = (abs(mdi - pdi) / (mdi + pdi) * 100).sma(m)
+    adxr = (adx + adx.ref(m)) / 2
+    return pdi, mdi, adx, adxr
+
+
+#<note>332465</note>
+if __name__ == "__main__":
+    #<note>332918</note>
+    m = input_parameter("<param>211488</param>", 6)
+    n = input_parameter("<param>211488</param>", 14)
+
+    #<note>332919</note>
+    pdi, mdi, adx, adxr = dmi(m, n)
+    
+    #<note>332466</note>
+    plot('PDI', pdi, color=Color.hex('FF7F27'))
+    plot('MDI', mdi, color=Color.hex('FFAEC9'))
+    plot('ADX', adx, color=Color.hex('FFC90E'))
+    plot('ADXR', adxr, color=Color.hex('0CAEE6'))
+
+    #<note>335178</note>
+    output_parameter(PDI=pdi, MDI=mdi, ADX=adx, ADXR=adxr)
+¶ó 

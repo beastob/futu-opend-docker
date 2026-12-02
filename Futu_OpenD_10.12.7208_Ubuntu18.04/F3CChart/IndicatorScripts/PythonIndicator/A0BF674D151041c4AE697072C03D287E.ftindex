@@ -1,0 +1,20 @@
+
+ A0BF674D151041c4AE697072C03D287Eð#<note>332464</note>
+indicator('BOP', '<name>231840</name>', False)
+
+
+def bop():
+    #<note>341757</note>
+    return (close() - open()) / (high() - low())
+
+
+#<note>332465</note>
+if __name__ == "__main__":
+    #<note>332919</note>
+    bop_ = bop()
+
+    #<note>332466</note>
+    plot('BOP', bop_, color=Color.red)
+
+    #<note>335178</note>
+    output_parameter(BOP=bop_)¾– 

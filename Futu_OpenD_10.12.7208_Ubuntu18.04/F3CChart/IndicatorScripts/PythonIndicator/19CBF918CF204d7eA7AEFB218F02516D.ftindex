@@ -1,0 +1,25 @@
+
+ 19CBF918CF204d7eA7AEFB218F02516Dц#<note>332464</note>
+indicator('RC', '<name>211462</name>', False)
+
+
+def rc(m=50):
+    #<note>341784</note>
+    rc_ = close() / close().ref(m)
+    arc = rc_.ref(1).smma(m, 1)
+    return arc
+
+
+#<note>332465</note>
+if __name__ == "__main__":
+    #<note>332918</note>
+    m = input_parameter("<param>211489</param>", 50)
+    
+    #<note>332919</note>
+    arc = rc(m)
+    
+    #<note>332466</note>
+    plot("ARC", arc, color=Color.hex("#FF8D1E"))
+    
+    #<note>335178</note>
+    output_parameter(ARC=arc)Ну 

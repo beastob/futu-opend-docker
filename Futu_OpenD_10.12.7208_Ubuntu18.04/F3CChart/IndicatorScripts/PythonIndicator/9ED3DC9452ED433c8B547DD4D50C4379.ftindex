@@ -1,0 +1,31 @@
+
+ 9ED3DC9452ED433c8B547DD4D50C4379Ü#<note>332464</note>
+indicator('DMA', '<name>211437</name>', False)
+
+from fta import sma
+
+
+def dma(short=10, long=50, m=10):
+    #<note>332959</note>
+    d = close().sma(short) - close().sma(long)
+    dma_ = d.sma(m)
+    return d, dma_
+
+
+#<note>332465</note>
+if __name__ == "__main__":
+    #<note>332918</note>
+    short = input_parameter("<param>211490</param>", 10)
+    long = input_parameter("<param>211491</param>", 50)
+    m = input_parameter("<param>211488</param>", 10)
+
+    #<note>332919</note>
+    d, dma_ = dma(short, long, m)
+    
+    #<note>332466</note>
+    plot("D", d, color=Color.hex("#FFC90E"))
+    plot("DMA", dma_, color=Color.hex("#0CAEE6"))
+
+    #<note>335178</note>
+    output_parameter(DDD=d, DDDMA=dma_)
+    µó 

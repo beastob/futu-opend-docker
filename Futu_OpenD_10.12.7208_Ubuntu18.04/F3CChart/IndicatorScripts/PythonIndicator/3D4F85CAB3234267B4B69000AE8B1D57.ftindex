@@ -1,0 +1,14 @@
+
+ 3D4F85CAB3234267B4B69000AE8B1D57¥#<note>332464</note>
+indicator("OPT_OI", "<name>280337</name>", False)
+
+from fderivative import option_oi
+
+
+#<note>332465</note>
+if __name__ == "__main__":
+    #<note>332919</note>
+    opt_oi = option_oi()
+
+    #<note>332466</note>
+    plot("OPT_OI", opt_oi, style=Line.histogram, linewidth=9)ŸŽ 

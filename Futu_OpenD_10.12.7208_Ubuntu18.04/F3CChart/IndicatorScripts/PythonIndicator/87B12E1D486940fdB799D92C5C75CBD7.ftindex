@@ -1,0 +1,38 @@
+
+ 87B12E1D486940fdB799D92C5C75CBD7œ#<note>332464</note>
+indicator('MIKE', '<name>211458</name>', True)
+
+
+def mike(m=12):
+    #<note>333064</note>
+    typ = (high() + low() + close()) / 3
+    ll = low().llv(m)
+    hh = high().hhv(m)
+    wr = typ + (typ - ll)
+    mr = typ + (hh - ll)
+    sr = 2 * hh - ll
+    ws = typ - (hh - typ)
+    ms = typ - (hh - ll)
+    ss = 2 * ll - hh
+    return wr, mr, sr, ws, ms, ss
+
+
+#<note>332465</note>
+if __name__ == "__main__":
+    #<note>332918</note>
+    m = input_parameter("<param>211489</param>", 12)
+
+    #<note>332919</note>
+    wr, mr, sr, ws, ms, ss = mike(m)
+    
+    #<note>332466</note>
+    plot("WR", wr, color=Color.hex('#FF8D1E'))
+    plot("MR", mr, color=Color.hex('#0CAEE6'))
+    plot("SR", sr, color=Color.hex('#E970DC'))
+    plot("WS", ws, color=Color.hex('#0080FF'))
+    plot("MS", ms, color=Color.hex('#00FF60'))
+    plot("SS", ss, color=Color.hex('#FF6060'))
+        
+    #<note>335178</note>
+    output_parameter(WR=wr, MR=mr, SR=sr, WS=ws, MS=ms, SS=ss)
+≈Û 

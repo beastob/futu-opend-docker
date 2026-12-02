@@ -1,0 +1,27 @@
+
+ ABD410FAFC074c94844D906089001E03™#<note>332464</note>
+indicator("ER", "<name>231847</name>", False)
+
+def er(n=24):
+    #<note>341768</note>
+    change = abs(close() - close().ref(n))
+    volati = abs(close() - close().ref(1)).sma(n) * n
+    er_ = change / volati
+    return er_
+
+
+#<note>332465</note>
+if __name__ == "__main__":
+    #<note>332918</note>
+    n = input_parameter("<param>211489</param>", 24)
+    level = input_parameter("<param>225405</param>", 0.36)
+
+    #<note>332919</note>
+    er_ = er(n)
+    
+    #<note>332466</note>
+    plot("ER", er_, color=Color.hex("#FBCD2D"))
+    plot_hline("LEVEL", level, color=Color.hex("#808080"))
+
+    #<note>335178</note>
+    output_parameter(ER=er_)Å– 

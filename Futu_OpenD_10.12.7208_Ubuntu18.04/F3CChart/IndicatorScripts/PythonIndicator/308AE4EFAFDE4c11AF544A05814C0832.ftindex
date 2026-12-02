@@ -1,0 +1,27 @@
+
+ 308AE4EFAFDE4c11AF544A05814C0832ú#<note>332464</note>
+indicator('VOSC', '<name>211456</name>', False)
+
+
+def vosc(short=12, long=26):
+    #<note>341827</note>
+    ma_short = vol().sma(short)
+    ma_long = vol().sma(long)
+    vosc_ = (ma_short - ma_long) / ma_short * 100
+    return vosc_
+
+
+#<note>332465</note>
+if __name__ == "__main__":
+    #<note>332918</note>
+    short = input_parameter("<param>211490</param>", 12)
+    long = input_parameter("<param>211491</param>", 26)
+
+    #<note>332919</note>
+    vosc_ = vosc(short, long)
+
+    #<note>332466</note>
+    plot("VOSC", vosc_, color=Color.hex("#FF8D1E"))
+
+    #<note>335178</note>
+    output_parameter(VOSC=vosc_)Ûó 

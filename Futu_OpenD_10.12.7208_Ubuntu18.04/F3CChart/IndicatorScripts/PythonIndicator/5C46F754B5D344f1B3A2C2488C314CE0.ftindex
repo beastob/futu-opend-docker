@@ -1,0 +1,33 @@
+
+ 5C46F754B5D344f1B3A2C2488C314CE0ç#<note>332464</note>
+indicator('VMACD', '<name>211450</name>', False)
+
+from ftool import iff
+
+
+def vmacd(fast_length=12, slow_length=26, signal_length=9):
+    #<note>341813</note>
+    diff = vol().ema(fast_length) - vol().ema(slow_length)
+    dea = diff.ema(signal_length)
+    vmacd_ = diff - dea
+    return diff, dea, vmacd_
+
+
+#<note>332465</note>
+if __name__ == "__main__":
+    #<note>332918</note>
+    fast_length = input_parameter("<param>211490</param>", 12)
+    slow_length = input_parameter("<param>211491</param>", 26)
+    signal_length = input_parameter("<param>211488</param>", 9)
+    
+    #<note>332919</note>
+    diff, dea, vmacd_ = vmacd(fast_length, slow_length, signal_length)
+    
+    #<note>332466</note>
+    plot("DIFF", diff, color=Color.hex("FF8D1E"))
+    plot("DEA", dea, color=Color.hex("0CAEE6"))
+    color_seq = iff(vmacd_ >= 0, Color.up, Color.down)
+    plot("VMACD", vmacd_, style=Line.histogram, color=color_seq, linewidth=1)
+    
+    #<note>335178</note>
+    output_parameter(DIFF=diff, DEA=dea, VMACD=vmacd_)◊Û 

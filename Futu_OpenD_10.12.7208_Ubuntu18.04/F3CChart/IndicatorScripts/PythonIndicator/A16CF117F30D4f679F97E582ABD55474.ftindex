@@ -1,0 +1,36 @@
+
+ A16CF117F30D4f679F97E582ABD55474è#<note>332464</note>
+indicator('STOCHRSI', '<name>231823</name>', False)
+
+from fta import llv, hhv
+
+
+def stochrsi(rsilen=14, stochlen=14, p1=3, p2=3):
+    #<note>341806</note>
+    lc = close().ref(1)
+    temp1 = max(close() - lc, 0)
+    temp2 = abs(close() - lc)
+    rsi = temp1.smma(rsilen, 1) / temp2.smma(rsilen, 1) * 100
+    stochrsi_ = (rsi - llv(rsi, stochlen)) / (hhv(rsi, stochlen) - llv(rsi, stochlen)) * 100
+    k = stochrsi_.sma(p1)
+    d = k.sma(p2)
+    return k, d
+
+
+#<note>332465</note>
+if __name__ == "__main__":
+    #<note>332918</note>
+    rsilen = input_parameter("<param>262065</param>", 14)
+    stochlen = input_parameter("<param>262066</param>", 14)
+    p1 = input_parameter("<param>262067</param>", 3)
+    p2 = input_parameter("<param>262068</param>", 3)
+
+    #<note>332919</note>
+    k, d = stochrsi(rsilen, stochlen, p1, p2)
+
+    #<note>332466</note>
+    plot('K', k, color=Color.blue)
+    plot('D', d, color=Color.red)
+
+    #<note>335178</note>
+    output_parameter(K=k, D=d)­– 

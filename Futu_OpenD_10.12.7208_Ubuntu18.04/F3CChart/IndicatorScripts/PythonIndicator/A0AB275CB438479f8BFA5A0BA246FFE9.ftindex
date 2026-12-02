@@ -1,0 +1,57 @@
+
+ A0AB275CB438479f8BFA5A0BA246FFE9Ю#<note>332464</note>
+indicator("GMMA", "<name>225391</name>", True)
+
+def gmma(n=3):
+    #<note>341771</note>
+    return close().ema(n)
+
+
+#<note>332465</note>
+if __name__ == "__main__":
+    #<note>332918</note>
+    n1 = input_parameter("<param>211488</param>", 3)
+    n2 = input_parameter("<param>211488</param>", 5)
+    n3 = input_parameter("<param>211488</param>", 8)
+    n4 = input_parameter("<param>211488</param>", 10)
+    n5 = input_parameter("<param>211488</param>", 12)
+    n6 = input_parameter("<param>211488</param>", 15)
+    n7 = input_parameter("<param>211488</param>", 30)
+    n8 = input_parameter("<param>211488</param>", 35)
+    n9 = input_parameter("<param>211488</param>", 40)
+    n10 = input_parameter("<param>211488</param>", 45)
+    n11 = input_parameter("<param>211488</param>", 50)
+    n12 = input_parameter("<param>211488</param>", 60)
+
+    #<note>332919</note>
+    gmma_1 = gmma(n1)
+    gmma_2 = gmma(n2)
+    gmma_3 = gmma(n3)
+    gmma_4 = gmma(n4)
+    gmma_5 = gmma(n5)
+    gmma_6 = gmma(n6)
+    gmma_7 = gmma(n7)
+    gmma_8 = gmma(n8)
+    gmma_9 = gmma(n9)
+    gmma_10 = gmma(n10)
+    gmma_11 = gmma(n11)
+    gmma_12 = gmma(n12)
+
+    #<note>332466</note>
+    plot(f"EMA{n1}", gmma_1, color=Color.blue)
+    plot(f"EMA{n2}", gmma_2, color=Color.blue)
+    plot(f"EMA{n3}", gmma_3, color=Color.blue)
+    plot(f"EMA{n4}", gmma_4, color=Color.blue)
+    plot(f"EMA{n5}", gmma_5, color=Color.blue)
+    plot(f"EMA{n6}", gmma_6, color=Color.blue)
+    plot(f"EMA{n7}", gmma_7, color=Color.rgb(255, 100, 0))
+    plot(f"EMA{n8}", gmma_8, color=Color.rgb(255, 100, 0))
+    plot(f"EMA{n9}", gmma_9, color=Color.rgb(255, 100, 0))
+    plot(f"EMA{n10}", gmma_10, color=Color.rgb(255, 100, 0))
+    plot(f"EMA{n11}", gmma_11, color=Color.rgb(255, 100, 0))
+    plot(f"EMA{n12}", gmma_12, color=Color.rgb(255, 100, 0))
+
+    #<note>335178</note>
+    output_parameter(EMA3=gmma_1, EMA5=gmma_2, EMA8=gmma_3, EMA10=gmma_4,
+                     EMA12=gmma_5, EMA15=gmma_6, EMA30=gmma_7, EMA35=gmma_8,
+                     EMA40=gmma_9, EMA45=gmma_10, EMA50=gmma_11, EMA60=gmma_12)Ес 

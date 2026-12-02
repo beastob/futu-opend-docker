@@ -1,0 +1,26 @@
+
+ 5857E25E339348d8A6E045716113C321—#<note>332464</note>
+indicator('PRICEOSC', '<name>211453</name>', False)
+
+
+def priceosc(short=12, long=26):
+    #<note>341783</note>
+    ma_short = close().sma(short)
+    ma_long = close().sma(long)
+    return (ma_short - ma_long) / ma_short * 100
+
+
+#<note>332465</note>
+if __name__ == "__main__":
+    #<note>332918</note>
+    short = input_parameter("<param>211490</param>", 12)
+    long = input_parameter("<param>211491</param>", 26)
+    
+    #<note>332919</note>
+    priceosc_ = priceosc(short, long)
+    
+    #<note>332466</note>
+    plot("PRICEOSC", priceosc_, color=Color.hex("FF8D1E"))
+    
+    #<note>335178</note>
+    output_parameter(PRICEOSC=priceosc_)Ëó 

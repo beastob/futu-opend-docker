@@ -1,0 +1,25 @@
+
+ 832A6588D1B24b7aB94FB876DA8A2F0Aý#<note>332464</note>
+indicator('VWMA', '<name>231835</name>', True)
+
+from fmath import sum
+
+
+def vwma(n=20):
+    #<note>341831</note>
+    return sum(close() * vol(), n) / sum(vol(), n)
+
+
+#<note>332465</note>
+if __name__ == "__main__":
+    #<note>332918</note>
+    n = input_parameter("<param>211489</param>", 20)
+    
+    #<note>332919</note>
+    vwma_ = vwma(n)
+    
+    #<note>332466</note>
+    plot("VWMA", vwma_, color=Color.rgb(255, 100, 0))
+    
+    #<note>335178</note>
+    output_parameter(VWMA=vwma_)¹– 

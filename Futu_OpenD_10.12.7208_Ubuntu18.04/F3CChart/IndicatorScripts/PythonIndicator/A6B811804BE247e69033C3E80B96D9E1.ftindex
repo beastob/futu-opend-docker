@@ -1,0 +1,35 @@
+
+ A6B811804BE247e69033C3E80B96D9E1•#<note>332464</note>
+indicator('RMI', '<name>231829</name>', False)
+
+from ftool import iff
+
+
+def rmi(m=5, n=20):
+    #<note>341787</note>
+    temp1 = iff(close() > close(m), close() - close(m), 0)
+    temp2 = abs(close() - close(m))
+    rmi_ = temp1.sma(n) / temp2.sma(n) * 100 
+    return rmi_
+
+
+#<note>332465</note>
+if __name__ == "__main__":
+    #<note>332918</note>
+    m = input_parameter("<param>211489</param>", 5)
+    n = input_parameter("<param>211488</param>", 20)
+    ob = input_parameter("<param>225403</param>", 70)
+    ct = input_parameter("<param>225404</param>", 50)
+    os = input_parameter("<param>225405</param>", 30)
+    
+    #<note>332919</note>
+    rmi_ = rmi(m, n)
+    
+    #<note>332466</note>
+    plot("RMI", rmi_, color=Color.hex("FF8D1E"))
+    plot_hline("OVERBOUGHT", ob)
+    plot_hline("MID", ct)
+    plot_hline("OVERSOLD", os)
+    
+    #<note>335178</note>
+    output_parameter(RMI=rmi_)³– 

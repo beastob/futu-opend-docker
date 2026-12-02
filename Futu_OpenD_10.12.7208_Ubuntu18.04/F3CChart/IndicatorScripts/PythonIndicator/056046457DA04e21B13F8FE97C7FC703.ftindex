@@ -1,0 +1,14 @@
+
+ 056046457DA04e21B13F8FE97C7FC703°#<note>332464</note>
+indicator("OPT_VOLPCR", "<name>280336</name>", False)
+
+from fderivative import option_vol_pcr
+
+
+#<note>332465</note>
+if __name__ == "__main__":
+    #<note>332919</note>
+    opt_vol_pcr = option_vol_pcr()
+
+    #<note>332466</note>
+    plot("OPT_VOLPCR", opt_vol_pcr, color=Color.blue)žŽ 

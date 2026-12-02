@@ -1,0 +1,14 @@
+
+ 740B08F8CBD0450b9168EF5708AC02B6œ#<note>332464</note>
+indicator("IV_RANK", "<name>280340</name>", False)
+
+from fderivative import iv_rank
+
+
+#<note>332465</note>
+if __name__ == "__main__":
+    #<note>332919</note>
+    ivrank = iv_rank()
+
+    #<note>332466</note>
+    plot("IV_RANK", ivrank, color=Color.hex("#4672F6"))¢Ž 

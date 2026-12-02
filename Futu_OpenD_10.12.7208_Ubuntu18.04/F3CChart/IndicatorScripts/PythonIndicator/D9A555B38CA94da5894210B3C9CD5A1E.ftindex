@@ -1,0 +1,12 @@
+
+ D9A555B38CA94da5894210B3C9CD5A1EÒ#<note>332464</note>
+indicator("PER", "<name>211427</name>", False)
+
+
+#<note>332465</note>
+if __name__ == "__main__":
+    #<note>332919</note>
+    pe_ratio_= pe_ratio()
+
+    #<note>332466</note>
+    plot('PE', pe_ratio_, Color.hex('0CAEE6')) Û 

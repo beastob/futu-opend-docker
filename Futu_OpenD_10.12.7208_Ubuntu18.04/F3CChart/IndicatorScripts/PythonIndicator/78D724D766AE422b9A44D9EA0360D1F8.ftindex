@@ -1,0 +1,38 @@
+
+ 78D724D766AE422b9A44D9EA0360D1F8Û#<note>332464</note>
+indicator('RVGI', '<name>231855</name>', False)
+
+import math
+from ftool import iff, bars_count
+
+
+def rvgi(n=10):
+    #<note>341789</note>
+    co = close() - open()
+    hl = high() - low()
+    tmp1 = (co + 2 * co.ref(1) + 2 * co.ref(2) + co.ref(3)) / 6
+    swma1 = iff(bars_count(co) > 2, tmp1, math.nan)
+
+    tmp2 = (hl + 2 * hl.ref(1) + 2 * hl.ref(2) + hl.ref(3)) / 6
+    swma2 = iff(bars_count(hl) > 2, tmp2, math.nan)
+
+    rvgi_ = swma1.sma(n) / swma2.sma(n)
+    tmp3 = (rvgi_ + 2 * rvgi_.ref(1) + 2 * rvgi_.ref(2) + rvgi_.ref(3)) / 6
+    sig = iff(bars_count(rvgi_) > 2, tmp3, math.nan)
+    return rvgi_, sig
+
+
+#<note>332465</note>
+if __name__ == "__main__":
+    #<note>332918</note>
+    n = input_parameter("<param>211489</param>", 10)
+
+    #<note>332919</note>
+    rvgi_, sig = rvgi(n)
+
+    #<note>332466</note>
+    plot('RVGI', rvgi_, color=Color.green)
+    plot('SIG', sig, color=Color.red)
+
+    #<note>335178</note>
+    output_parameter(RVGI=rvgi_, SIG=sig)Í– 

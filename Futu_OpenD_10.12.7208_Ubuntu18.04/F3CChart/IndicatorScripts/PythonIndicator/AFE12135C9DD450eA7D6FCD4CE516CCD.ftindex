@@ -1,0 +1,27 @@
+
+ AFE12135C9DD450eA7D6FCD4CE516CCD™#<note>332464</note>
+indicator("EFI", "<name>231846</name>", False)
+
+def efi(n=13):
+    #<note>332962</note>
+    c_ref = close().ref(1)
+    ef = (close() - c_ref) * vol()
+    efi_ = ef.ema(n)
+    return efi_
+
+
+#<note>332465</note>
+if __name__ == "__main__":
+    #<note>332918</note>
+    n = input_parameter("<param>211493</param>", 13)
+
+    #<note>332919</note>
+    efi_ = efi(n)
+    
+    #<note>332466</note>
+    plot('EFI', efi_, color=Color.red)
+    plot_hline('line1', 0)
+    
+    #<note>335178</note>
+    output_parameter(EFI=efi_)
+Ä– 

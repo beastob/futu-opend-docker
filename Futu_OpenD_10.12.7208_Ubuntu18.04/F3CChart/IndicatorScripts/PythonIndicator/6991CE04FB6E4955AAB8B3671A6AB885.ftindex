@@ -1,0 +1,30 @@
+
+ 6991CE04FB6E4955AAB8B3671A6AB885Á#<note>332464</note>
+indicator('BBIBOLL', '<name>211459</name>', True)
+
+def bbiboll(n=11, m=6):
+    #<note>332951</note>
+    cv = close()
+    bbiboll_ = (cv.sma(3) + cv.sma(6) + cv.sma(12) + cv.sma(24)) / 4
+    upr = bbiboll_ + m * bbiboll_.std(n)
+    dwn = bbiboll_ - m * bbiboll_.std(n)
+    return bbiboll_, upr, dwn
+
+
+#<note>332465</note>
+if __name__ == "__main__":
+    #<note>332918</note>
+    n = input_parameter("<param>211488</param>", 11)
+    m = input_parameter("<param>211489</param>", 6)
+
+    #<note>332919</note>
+    bbiboll_, upr, dwn = bbiboll(n, m)
+    
+    #<note>332466</note>
+    plot("BBIBOLL", bbiboll_, color=Color.hex('#FFAEC9'))
+    plot("UPR", upr, color=Color.hex('#FFC90E'))
+    plot("DWN", dwn, color=Color.hex('#0CAEE6'))
+
+    #<note>335178</note>
+    output_parameter(BBIBOLL=bbiboll_, UPR=upr, DWN=dwn)
+¬ó 

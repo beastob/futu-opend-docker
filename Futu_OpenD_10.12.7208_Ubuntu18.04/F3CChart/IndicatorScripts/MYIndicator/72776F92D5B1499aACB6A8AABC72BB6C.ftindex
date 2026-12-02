@@ -1,0 +1,11 @@
+
+ 72776F92D5B1499aACB6A8AABC72BB6C"é"é"é"é"é*öch:=ref(high,1);
+cl:=ref(low,1);
+cc:=ref(close,1);
+cdp:(ch+cl+cc)/3,linethick1,colorffaec9;
+ah:cdp+ch-cl,linethick1,colorffc90e;
+al:cdp-ch+cl,linethick1,color0daee6;
+nh:cdp*2-cl,linethick1,colorff6060;
+nl:cdp*2-ch,linethick1,color00ff60;
+22211376:
+CDP2211443H

@@ -1,0 +1,39 @@
+
+ 2C00F89B97AD4996B268C2CE43A79158—#<note>332464</note>
+indicator('FISHER', '<name>231848</name>', False)
+
+from fmath import ln
+from fta import llv, hhv
+from ftool import iff
+
+
+def fisher(n=9):
+    #<note>332966</note>
+    hl2 = (high() + low()) / 2
+    z = ((hl2 - llv(hl2, n)) / (hhv(hl2, n) - llv(hl2, n))).replace_na(0.0)
+    value = (z - 0.5).tma(0.67, 0.66)
+    value2 = iff(value > 0.99, 0.999, iff(value < -0.99, -0.999, value))
+    fisher_ = ln((1 + value2) / (1 - value2)).tma(0.5, 0.5)
+    return fisher_
+
+
+#<note>332465</note>
+if __name__ == "__main__":
+    #<note>332918</note>
+    n = input_parameter("<param>211489</param>", 9)
+
+    #<note>332919</note>
+    fisher_ = fisher(n)
+    
+    #<note>332466</note>
+    plot("FISHER", fisher_, color=Color.blue)
+    plot("FISHER_prev", fisher_.ref(1), color=Color.rgb(255, 100, 0, 255))
+    plot_hline('line1', 1.5)
+    plot_hline('line2', 0.75)
+    plot_hline('line3', 0)
+    plot_hline('line4', -0.75)
+    plot_hline('line5', -1.5)
+    
+    #<note>335178</note>
+    output_parameter(FISHER=fisher_, FISHER2=fisher_.ref(1))
+Æ– 

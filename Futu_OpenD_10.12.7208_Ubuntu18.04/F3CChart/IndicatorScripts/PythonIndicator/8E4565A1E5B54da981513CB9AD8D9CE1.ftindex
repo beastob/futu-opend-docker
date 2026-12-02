@@ -1,0 +1,14 @@
+
+ 8E4565A1E5B54da981513CB9AD8D9CE1À#<note>332464</note>
+indicator("IV_PERCENTILE", "<name>280341</name>", False)
+
+from fderivative import iv_percentile
+
+
+#<note>332465</note>
+if __name__ == "__main__":
+    #<note>332919</note>
+    ivpercentile = iv_percentile()
+
+    #<note>332466</note>
+    plot("IV_PERCENTILE", ivpercentile, color=Color.hex("#FA7A20"))£Ž 

@@ -1,0 +1,36 @@
+
+ 188438C47AA840eeBE49C50DE0C9FAB2ñ
+indicator('MA', '<name>211433</name>', True)
+#<note>332464</note>
+def ma(n=5):
+    #<note>333042</note>
+    return close().sma(n)
+
+
+#<note>332465</note>
+if __name__ == "__main__":
+    #<note>332918</note>
+    n1 = input_parameter("<param>211488</param>", 5)
+    n2 = input_parameter("<param>211488</param>", 25)
+    n3 = input_parameter("<param>211488</param>", 50)
+    n4 = input_parameter("<param>211488</param>", 75)
+    n5 = input_parameter("<param>211488</param>", 100)
+    n6 = input_parameter("<param>211488</param>", 125)
+    n7 = input_parameter("<param>211488</param>", 200)
+    n8 = input_parameter("<param>211488</param>", 500)
+    n9 = input_parameter("<param>211488</param>", 1000)
+    
+    #<note>332466</note>
+    plot(f"MA{n1}", ma(n1), color=Color.hex("#FF8D1E"))
+    plot(f"MA{n2}", ma(n2), color=Color.hex("#0CAEE6"))
+    plot(f"MA{n3}", ma(n3), color=Color.hex("#E970DC"))
+    plot(f"MA{n4}", ma(n4), color=Color.hex("#0080FF"))
+    plot(f"MA{n5}", ma(n5), color=Color.hex("#22C57E"))
+    plot(f"MA{n6}", ma(n6), color=Color.hex("#FF6060"))
+    plot(f"MA{n7}", ma(n7), color=Color.hex("#13FFFF"))
+    plot(f"MA{n8}", ma(n8), color=Color.hex("#FBCD2D"))
+    plot(f"MA{n9}", ma(n9), color=Color.hex("#954FFF"))
+        
+    #<note>335178</note>
+    output_parameter(MA1=ma(n1), MA2=ma(n2), MA3=ma(n3), MA4=ma(n4), MA5=ma(n5), MA6=ma(n6), MA7=ma(n7), MA8=ma(n8), MA9=ma(n9))
+¿ó ((((((

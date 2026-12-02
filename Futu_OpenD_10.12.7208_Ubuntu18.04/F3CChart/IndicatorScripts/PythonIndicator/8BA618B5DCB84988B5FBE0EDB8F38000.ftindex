@@ -1,0 +1,38 @@
+
+ 8BA618B5DCB84988B5FBE0EDB8F38000õ#<note>332464</note>
+indicator('SQUEEZE', '<name>231852</name>', False)
+
+
+
+from fta import tr
+from ftool import iff
+import math
+
+
+def squeeze(n=20, w1=2, w2=1):
+    #<note>341802</note>
+    e1 = (high().hhv(n) + low().llv(n)) / 2 + close().sma(n)
+    osc = (close() - e1 / 2).forcast(n)
+    bbad = close().sma(n) + w1 * close().stdp(n)
+    kelter = close().ema(n) + w2 * tr().ema(n)
+    diff = bbad - kelter
+    
+    return osc, diff
+
+
+#<note>332465</note>
+if __name__ == "__main__":
+    #<note>332918</note>
+    n = input_parameter("<param>211489</param>", 20)
+    w1 = input_parameter("<param>211492</param>", 2)
+    w2 = input_parameter("<param>211492</param>", 1)
+
+    #<note>332919</note>
+    osc, diff = squeeze(n, w1, w2)
+    
+    #<note>332466</note>
+    plot("OSC", osc, color=iff(osc >= 0, Color.up, Color.down))
+    plot('SIGNAL', iff(~diff.is_na(), 0, math.nan), color=iff(diff >= 0, Color.green, Color.rgb(255, 100, 0)), style=Line.line_dotted)
+
+    #<note>335178</note>
+    output_parameter(OSC=osc)Ê– 

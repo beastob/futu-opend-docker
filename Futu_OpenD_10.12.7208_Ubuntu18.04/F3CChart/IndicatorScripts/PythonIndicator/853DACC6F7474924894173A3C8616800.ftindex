@@ -1,0 +1,23 @@
+
+ 853DACC6F7474924894173A3C8616800Ë#<note>332464</note>
+indicator('WMA', '<name>231837</name>', True)
+
+
+def wma(n=9):
+    #<note>341833</note>
+    return close().wma(n)
+
+
+#<note>332465</note>
+if __name__ == "__main__":
+    #<note>332918</note>
+    n = input_parameter("<param>211488</param>", 9)
+    
+    #<note>332919</note>
+    wma_ = wma(n)
+    
+    #<note>332466</note>
+    plot("WMA_LINE", wma_, color=Color.hex("#FFA500"))
+    
+    #<note>335178</note>
+    output_parameter(WMA_LINE=wma_)»– 

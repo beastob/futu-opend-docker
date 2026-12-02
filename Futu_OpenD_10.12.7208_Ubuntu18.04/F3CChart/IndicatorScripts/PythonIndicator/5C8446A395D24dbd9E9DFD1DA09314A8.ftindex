@@ -1,0 +1,25 @@
+
+ 5C8446A395D24dbd9E9DFD1DA09314A8ó#<note>332464</note>
+indicator('MI', '<name>211461</name>', False)
+
+
+def mi(m=12):
+    #<note>332464</note>
+    diff = close() - close(m)
+    return diff, diff.smma(m, 1)
+
+
+#<note>332465</note>
+if __name__ == "__main__":
+    #<note>332918</note>
+    m = input_parameter("<param>211489</param>", 12)
+
+    #<note>332919</note>
+    diff, mi_ = mi(m)
+
+    #<note>332466</note>
+    plot("DIFF", diff, color=Color.hex("#FF8D1E"))
+    plot("MI", mi_, color=Color.hex("#0CAEE6"))
+
+    #<note>335178</note>
+    output_parameter(AA=diff, MI=mi_)√Û 

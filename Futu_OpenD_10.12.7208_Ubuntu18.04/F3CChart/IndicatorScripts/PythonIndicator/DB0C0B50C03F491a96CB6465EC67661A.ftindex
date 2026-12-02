@@ -1,0 +1,49 @@
+
+ DB0C0B50C03F491a96CB6465EC67661AŒ
+#<note>332464</note>
+indicator("TWAP", "<name>231834</name>", True)
+
+from ftool import iff, bars_last
+from fdatetime import period, year, day
+import math
+
+
+def twap():
+    #<note>341812</note>
+
+    data_len = len(close())
+    if data_len == 0:
+        return math.nan
+    
+    #<note>341823</note>
+    if period() in [BarType.K_DAY, BarType.K_WEEK, BarType.K_MON, BarType.K_QUARTER, BarType.K_YEAR]:
+        anchor_change_seq = iff(year() != year().ref(1), True, False)
+    else:
+        anchor_change_seq = iff(day() != day().ref(1), True, False)
+    count_anchor_seq = bars_last(anchor_change_seq)
+
+    price_result = [math.nan] * data_len
+    close_list = list(close())
+    for i in range(data_len):
+        count_anchor = count_anchor_seq[i]
+        if anchor_change_seq[i]:
+            price_result[i] = close()[i]
+        else:
+            price_result[i] = math.fsum(close_list[max(0, i - count_anchor):i+1]) / (count_anchor+1)
+    
+    price_seq = close()
+    for i in range(data_len):
+        price_seq[i] = price_result[i]
+    return price_seq
+
+
+#<note>332465</note>
+if __name__ == "__main__":
+    #<note>332919</note>
+    twap_seq = twap()
+    
+    #<note>332466</note>
+    plot("TWAP", twap_seq, color=Color.cyan)
+    
+    #<note>335178</note>
+    output_parameter(PRICE=twap_seq)¸– 

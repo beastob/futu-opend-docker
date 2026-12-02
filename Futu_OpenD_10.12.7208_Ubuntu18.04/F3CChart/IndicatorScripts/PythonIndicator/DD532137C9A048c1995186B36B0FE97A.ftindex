@@ -1,0 +1,32 @@
+
+ DD532137C9A048c1995186B36B0FE97A†#<note>332464</note>
+indicator('TSI', '<name>231822</name>', False)
+
+
+
+def tsi(p1=13, p2=25, n=13):
+    #<note>341811</note>
+    pc = close() - close().ref(1)
+    pcds = pc.ema(p2).ema(p1)
+    apcds = abs(pc).ema(p2).ema(p1)
+    tsi_ = pcds / apcds * 100
+    tsima = tsi_.ema(n)
+    return tsi_, tsima
+
+
+#<note>332465</note>
+if __name__ == "__main__":
+    #<note>332918</note>
+    p1 = input_parameter("<param>211978</param>", 13)
+    p2 = input_parameter("<param>211976</param>", 25)
+    n = input_parameter("<param>211493</param>", 13)
+
+    #<note>332919</note>
+    tsi_, tsima = tsi(p1, p2, n)
+
+    #<note>332466</note>
+    plot('TSI', tsi_, color=Color.blue)
+    plot('TSIMA', tsima, color=Color.red)
+
+    #<note>335178</note>
+    output_parameter(TSI=tsi_, TSIMA=tsima)¬– 

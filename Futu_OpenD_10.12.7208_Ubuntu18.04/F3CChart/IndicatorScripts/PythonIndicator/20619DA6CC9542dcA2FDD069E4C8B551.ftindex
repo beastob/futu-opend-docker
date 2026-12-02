@@ -1,0 +1,27 @@
+
+ 20619DA6CC9542dcA2FDD069E4C8B551Î#<note>332464</note>
+indicator('CMO', '<name>231842</name>', False)
+
+
+def cmo(n=9):
+    #<note>341760</note>
+    tmp1 = max(close() - close().ref(1), 0)
+    tmp2 = abs(min(close() - close().ref(1), 0))
+    sm1 = tmp1.sma(n) * n
+    sm2 = tmp2.sma(n) * n
+    return (sm1 - sm2) / (sm1 + sm2) * 100
+
+
+#<note>332465</note>
+if __name__ == "__main__":
+    #<note>332918</note>
+    n = input_parameter("<param>211489</param>", 9)
+
+    #<note>332919</note>
+    cmo_ = cmo(n)
+
+    #<note>332466</note>
+    plot('CMO', cmo_, color=Color.blue)
+
+    #<note>335178</note>
+    output_parameter(CMO=cmo_)À– 

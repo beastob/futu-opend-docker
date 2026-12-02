@@ -1,0 +1,32 @@
+
+ 3CB84F348CAE42f6887713DCD51F452Eš#<note>332464</note>
+indicator("N225>MA200", "<name>304244</name>", False)
+
+from fta import over_ma200, component_count
+
+
+def ma200(index):
+    #<note>347495</note>
+    #<note>347496</note>
+    a = over_ma200(index)
+    b = component_count(index)
+    
+    #<note>347497</note>
+    ma200_ = a / b
+    
+    return ma200_
+
+
+#<note>332465</note>
+if __name__ == "__main__":
+    #<note>332918</note>
+    index_name = input_parameter("index_name", "N225")
+
+    #<note>332919</note>
+    ma200_ = ma200(index_name)
+
+    #<note>332466</note>
+    plot("MA200_N225", ma200_, color=Color.ligreen, linewidth=1)
+    
+    #<note>335178</note>
+    output_parameter(MA200_N225=ma200_)¾É 

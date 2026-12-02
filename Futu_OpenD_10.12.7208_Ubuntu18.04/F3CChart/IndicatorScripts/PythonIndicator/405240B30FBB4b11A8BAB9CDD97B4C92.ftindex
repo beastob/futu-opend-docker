@@ -1,0 +1,32 @@
+
+ 405240B30FBB4b11A8BAB9CDD97B4C92ÿ#<note>332464</note>
+indicator("ADR_SPX", "<name>304229</name>", False)
+
+from fta import rise_count, fall_count
+
+
+def adr(index):
+    #<note>347493</note>
+    #<note>347488</note>
+    a = rise_count(index)
+    b = fall_count(index)
+    
+    #<note>347492</note>
+    adr_ = a / b
+    
+    return adr_
+
+
+#<note>332465</note>
+if __name__ == "__main__":
+    #<note>332918</note>
+    index_name = input_parameter("index_name", "SPX")
+
+    #<note>332919</note>
+    adr_ = adr(index_name)
+
+    #<note>332466</note>
+    plot("ADR_SPX", adr_, color=Color.hex("#0CAEE6"), linewidth=1)
+    
+    #<note>335178</note>
+    output_parameter(ADR_SPX=adr_)¯É 

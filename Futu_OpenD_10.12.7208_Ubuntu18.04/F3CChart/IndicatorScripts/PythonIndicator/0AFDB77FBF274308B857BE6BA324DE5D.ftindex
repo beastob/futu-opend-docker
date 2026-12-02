@@ -1,0 +1,23 @@
+
+ 0AFDB77FBF274308B857BE6BA324DE5D¾#<note>332464</note>
+indicator('VSTD', '<name>211455</name>', False)
+
+
+def vstd(m=10):
+    #<note>341830</note>
+    return vol().std(m)
+
+
+#<note>332465</note>
+if __name__ == "__main__":
+    #<note>332918</note>
+    m = input_parameter("<param>211489</param>", 10)
+
+    #<note>332919</note>
+    vstd_ = vstd(m)
+
+    #<note>332466</note>
+    plot("VSTD", vstd_, color=Color.hex("#FF8D1E"))
+
+    #<note>335178</note>
+    output_parameter(VSTD=vstd_)ßó 

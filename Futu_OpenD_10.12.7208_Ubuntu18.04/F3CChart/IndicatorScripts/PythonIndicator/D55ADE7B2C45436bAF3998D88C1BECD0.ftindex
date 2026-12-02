@@ -1,0 +1,26 @@
+
+ D55ADE7B2C45436bAF3998D88C1BECD0úindicator("MAVOL", "<name>211429</name>", False)
+#<note>332464</note>
+def ma(n):
+    #<note>333057</note>
+    return vola().sma(n)
+
+
+#<note>332465</note>
+if __name__ == "__main__":
+    #<note>332918</note>
+    n1 = input_parameter("<param>211488</param>", 5)
+    n2 = input_parameter("<param>211488</param>", 10)
+    n3 = input_parameter("<param>211488</param>", 20)
+    
+    #<note>332466</note>
+    VOLA = vola()
+    plot("VOLA", VOLA, style=Line.histogram, linewidth=9)
+    plot(f"MAVOL{n1}", ma(n1), color=Color.hex("#FF8D1E"))
+    plot(f"MAVOL{n2}", ma(n2), color=Color.hex("#0CAEE6"))
+    plot(f"MAVOL{n3}", ma(n3), color=Color.hex("#E970DC"))
+
+        
+    #<note>335178</note>
+    output_parameter(VOL1=VOLA, MAVOL1=ma(n1), MAVOL2=ma(n2), MAVOL3=ma(n3))
+Áó 

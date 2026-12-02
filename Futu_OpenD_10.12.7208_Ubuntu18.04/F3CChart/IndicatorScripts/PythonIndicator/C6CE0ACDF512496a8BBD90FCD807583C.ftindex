@@ -1,0 +1,32 @@
+
+ C6CE0ACDF512496a8BBD90FCD807583CÈ#<note>332464</note>
+indicator('KC', '<name>211487</name>', True)
+
+
+def kc(p1=20, m=14):
+    #<note>333035</note>
+    ml = close().ema(p1)
+    tr1 = max(max((high() - low()), abs(close().ref(1) - high())), abs(ref(close(), 1) - low()))
+    atr1 = tr1.sma(m)
+    ub = ml + 2 * atr1
+    lb = ml - 2 * atr1
+    return ml, ub, lb
+
+
+#<note>332465</note>
+if __name__ == "__main__":
+    #<note>332918</note>
+    p1 = input_parameter("<param>211493</param>", 20)
+    m = input_parameter("<param>211488</param>", 14)
+
+    #<note>332919</note>
+    ml, ub, lb = kc(p1, m)
+    
+    #<note>332466</note>
+    plot('ML', ml, color=Color.hex('96C3D9'), linewidth=2)
+    plot('UB', ub, color=Color.hex('96C3D9'), linewidth=2)
+    plot('LB', lb, color=Color.hex('96C3D9'), linewidth=2)
+    
+    #<note>335178</note>
+    output_parameter(ML=ml, UB=ub, LB=lb)
+½ó 

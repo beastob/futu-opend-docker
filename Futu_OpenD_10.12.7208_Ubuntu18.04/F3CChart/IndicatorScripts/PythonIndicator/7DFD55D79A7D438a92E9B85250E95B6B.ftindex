@@ -1,0 +1,28 @@
+
+ 7DFD55D79A7D438a92E9B85250E95B6BÈ#<note>332464</note>
+indicator('BBI', '<name>211451</name>', True)
+
+
+def bbi(m1=3, m2=6, m3=12, m4=24):
+    #<note>332950</note>
+    bbi = (close().sma(m1) + close().sma(m2) + close().sma(m3) + close().sma(m4)) / 4
+    return bbi
+
+
+#<note>332465</note>
+if __name__ == "__main__":
+    #<note>332918</note>
+    M1 = input_parameter("<param>211488</param>", 3)
+    M2 = input_parameter("<param>211488</param>", 6)
+    M3 = input_parameter("<param>211488</param>", 12)
+    M4 = input_parameter("<param>211488</param>", 24)
+
+    #<note>332919</note>
+    bbi_ = bbi(M1, M2, M3, M4)
+    
+    #<note>332466</note>
+    plot('BBI', bbi_, color=Color.hex('FF8D1E'))
+
+    #<note>335178</note>
+    output_parameter(BBI=bbi_)
+«ó 

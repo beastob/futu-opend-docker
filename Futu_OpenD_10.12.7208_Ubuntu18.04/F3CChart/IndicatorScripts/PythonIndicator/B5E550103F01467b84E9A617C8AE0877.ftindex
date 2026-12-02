@@ -1,0 +1,33 @@
+
+ B5E550103F01467b84E9A617C8AE0877Ã#<note>332464</note>
+indicator('SLOWKD', '<name>211469</name>', False)
+
+from fta import llv, hhv
+
+
+def slowkd(n=9, p1=3, p2=3, p3=5):
+    #<note>341799</note>
+    rsv = (close() - llv(low(), n)) / (hhv(high(), n) - llv(low(), n)) * 100
+    fastk = rsv.smma(p1, 1)
+    k = fastk.smma(p2, 1)
+    d = k.smma(p3, 1)
+    return k, d
+
+
+#<note>332465</note> 
+if __name__ == "__main__":
+    #<note>332918</note>
+    n = input_parameter("<param>211489</param>", 9)
+    p1 = input_parameter("<param>211488</param>", 3)
+    p2 = input_parameter("<param>211488</param>", 3)
+    p3 = input_parameter("<param>211488</param>", 5)
+
+    #<note>332919</note>
+    k, d = slowkd(n, p1, p2, p3)
+
+    #<note>332466</note>
+    plot('K', k, color=Color.hex('FF8D1E'))
+    plot('D', d, color=Color.hex('0CAEE6'))
+
+    #<note>335178</note>
+    output_parameter(K=k, D=d)“Û 

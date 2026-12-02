@@ -1,0 +1,23 @@
+
+ 4884005CCC1D41509D94969862CE63DFú#<note>332464</note>
+indicator('B3612', '<name>211468</name>', False)
+
+
+def b3612():
+    #<note>341755</note>
+    b36 = close().sma(3) - close().sma(6)
+    b612 = close().sma(6) - close().sma(12)
+    return b36, b612
+
+
+#<note>332465</note>
+if __name__ == "__main__":
+    #<note>332919</note>
+    b36, b612 = b3612()
+
+    #<note>332466</note>
+    plot('B36', b36, color=Color.hex('FF8D1E'))
+    plot('B612', b612, color=Color.hex('0CAEE6'))
+
+    #<note>335178</note>
+    output_parameter(B36=b36, B612=b612)ªó 

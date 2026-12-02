@@ -1,0 +1,35 @@
+
+ 35BEF6EB0B9B4566AA9B712D992E991Aù#<note>332464</note>
+indicator('NINE', '<name>211486</name>', True)
+
+from ftool import *
+
+def nine(cond='up'):
+    #<note>333065</note>
+    if cond == 'up':
+        a1 = close() > ref(close(), 4)
+    elif cond == 'down':
+        a1 = close() < ref(close(), 4)
+    nt = bars_last_count(a1)
+    tj11 = nt == 9
+    tj13 = (curr_bars_count(close()) == 0) & (nt >= 5) & (nt <= 9)
+    ay = (backset(tj11 > 0, 9)) * nt
+    if len(tj13) > 0:
+        if tj13.iloc(len(tj13) - 1) == True:
+            for i in range(nt[len(nt) - 1]):
+                ay[len(ay) - i - 1] = nt[len(nt) - i - 1]
+    return ay
+
+
+#<note>332465</note>
+if __name__ == "__main__":
+    #<note>332918</note>
+    n = input_parameter("<param>211494</param>", 15)
+
+    #<note>332919</note>
+    up_num = nine(cond='up')
+    down_num = nine(cond='down')
+    
+    #<note>332466</note>
+    plot_text('up', (up_num > 0) & (up_num <= 9), high(), up_num, color=iff(up_num == 9, Color.green, Color.hex('#FF00FF')), offseth=0, offsetv=n)
+    plot_text('down', (down_num > 0) & (down_num <= 9), low(), down_num, color=iff(down_num == 9, Color.hex('#FF00FF'), Color.green), offseth=0, offsetv=-n)Çó 

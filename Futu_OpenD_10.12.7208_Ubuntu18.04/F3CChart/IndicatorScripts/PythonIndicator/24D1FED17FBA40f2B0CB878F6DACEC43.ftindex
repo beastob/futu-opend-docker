@@ -1,0 +1,34 @@
+
+ 24D1FED17FBA40f2B0CB878F6DACEC43­#<note>332464</note>
+indicator('KO', '<name>231850</name>', False)
+
+from ftool import iff
+
+
+def ko(n1=34, n2=55, n3=13):
+    #<note>333037</note>
+    hlc3 = (high() + low() + close()) / 3
+    hlc3_ref = hlc3.ref(1)
+    vf = iff(hlc3 >=  hlc3_ref, vol(), -vol())
+    kvo = vf.ema(n1) - vf.ema(n2)
+    sig = kvo.ema(n3)
+    return kvo, sig
+
+
+#<note>332465</note>
+if __name__ == "__main__":
+    #<note>332918</note>
+    n1 = input_parameter("<param>211490</param>", 34)
+    n2 = input_parameter("<param>211491</param>", 55)
+    n3 = input_parameter("<param>211493</param>", 13)
+
+    #<note>332919</note>
+    kvo, sig = ko(n1, n2, n3)
+    
+    #<note>332466</note>
+    plot('KVO', kvo, color=Color.blue)
+    plot('SIG', sig, color=Color.green)
+        
+    #<note>335178</note>
+    output_parameter(KVO=kvo, SIG=sig)
+È– 

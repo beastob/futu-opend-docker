@@ -1,0 +1,36 @@
+
+ 451064E05AD540179EFFF3C24CBE5FE2Ê#<note>332464</note>
+indicator('SVSI', '<name>231830</name>', False)
+
+from ftool import iff
+
+
+def svsi(el=6, vl=14):
+    #<note>341807</note>
+    ema_close = close().ema(el)
+    up_wma = iff(close() > ema_close, vol(), 0).wma(vl)
+    dn_wma = iff(close() < ema_close, vol(), 0).wma(vl)
+    vsi = 100 * up_wma / (up_wma + dn_wma)
+    return vsi
+
+
+#<note>332465</note>
+if __name__ == "__main__":
+    #<note>332918</note>
+    el = input_parameter("<param>211488</param>", 6)
+    vl = input_parameter("<param>211489</param>", 14)
+    ob = input_parameter("<param>225403</param>", 80)
+    m = input_parameter("<param>225404</param>", 50)
+    os = input_parameter("<param>225405</param>", 20)
+    
+    #<note>332919</note>
+    vsi = svsi(el, vl)
+    
+    #<note>332466</note>
+    plot("VSI", vsi, color=Color.rgb(255, 150, 0))
+    plot_hline('OVERBOUGHT', ob)
+    plot_hline('MID', m)
+    plot_hline('OVERSOLD', os)
+    
+    #<note>335178</note> 
+    output_parameter(VSI=vsi)´– 

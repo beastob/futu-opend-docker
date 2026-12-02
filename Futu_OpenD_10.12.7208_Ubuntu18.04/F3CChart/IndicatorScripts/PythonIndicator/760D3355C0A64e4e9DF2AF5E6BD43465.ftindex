@@ -1,0 +1,26 @@
+
+ 760D3355C0A64e4e9DF2AF5E6BD43465∆#<note>332464</note>
+indicator('AVGVOL', '<name>278778</name>', False)
+
+
+def avgvol(n=50):
+    #<note>341754</note>
+    avg_vol = vol().ref(1).sma(n)
+    return avg_vol
+
+
+#<note>332465</note>
+if __name__ == "__main__":
+    #<note>332918</note>
+    n = input_parameter("<param>278498</param>", 50)
+
+    #<note>332919</note>
+    vol_ = vol()
+    avg_vol = avgvol(n)
+
+    #<note>332466</note>
+    plot("VOL", vol_, style=Line.histogram, linewidth=9)
+    plot("VOLUMEAVG", avg_vol, color=Color.hex("#FF8D1E"))
+
+    #<note>335178</note>
+    output_parameter(VOL1=vol_, VOLUMEAVG=avg_vol)˚Å 

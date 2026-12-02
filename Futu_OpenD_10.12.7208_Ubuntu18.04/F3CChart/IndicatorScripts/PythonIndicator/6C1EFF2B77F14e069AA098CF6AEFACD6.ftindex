@@ -1,0 +1,37 @@
+
+ 6C1EFF2B77F14e069AA098CF6AEFACD6”#<note>332464</note>
+indicator('SRSI', '<name>225387</name>', False)
+
+
+
+def srsi(el=6, rl=14):
+    #<note>341805</note>
+    em_ = close().ema(el)
+    temp1 = max(close() - em_, 0)
+    temp2 = abs(close() - em_)
+    slow_rsi = temp1.sma(rl) / temp2.sma(rl) * 100
+    return slow_rsi
+
+
+#<note>332465</note>
+if __name__ == "__main__":
+    #<note>332918</note>
+    el = input_parameter("<param>211493</param>", 6)
+    rl = input_parameter("<param>211489</param>", 14)
+    ob = input_parameter("<param>225403</param>", 80)
+    m = input_parameter("<param>225405</param>", 50)
+    os = input_parameter("<param>225404</param>", 20)
+
+    #<note>332919</note>
+    slow_rsi = srsi(el, rl)
+
+    #<note>332466</note>
+    plot('SLOW_RSI', slow_rsi)
+
+    #<note>341822</note>
+    plot_hline('OVERBOUGHT', ob)
+    plot_hline('MID', m)
+    plot_hline('OVERSOLD', os)
+
+    #<note>335178</note>
+    output_parameter(SLOW_RSI=slow_rsi)ÿà 

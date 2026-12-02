@@ -1,0 +1,25 @@
+
+ 6691A48CFBE248a5857758779BFA7721Ê#<note>332464</note>
+indicator('SRMI', '<name>211463</name>', False)
+
+from ftool import iff
+
+
+def srmi(m=9):
+    #<note>341804</note>
+    return iff(close() < close().ref(m), (close() - close().ref(m)) / close().ref(m), iff(close() == close().ref(m), 0, (close() - close().ref(m)) / close()))
+
+
+#<note>332465</note>
+if __name__ == "__main__":
+    #<note>332918</note>
+    m = input_parameter("<param>211489</param>", 9)
+    
+    #<note>332919</note>
+    srmi_ = srmi(m)
+    
+    #<note>332466</note>
+    plot("SRMI", srmi_, color=Color.hex("#FF8D1E"))
+    
+    #<note>335178</note>
+    output_parameter(SRMI=srmi_)‘Û 

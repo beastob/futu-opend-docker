@@ -1,0 +1,34 @@
+
+ 0A458A4E6FB2432b9C3BF42B59AAA4B6ü#<note>332464</note>
+indicator('SMIE', '<name>231832</name>', False)
+
+
+def smie(f=5, s=20, n=5):
+    #<note>341800</note>
+    change = close() - close().ref(1)
+    abschange = abs(change)
+    ma_change = change.ema(f)
+    ma_change_abs = abschange.ema(f)
+    ma_ma_change = ma_change.ema(s)
+    ma_ma_change_abs = ma_change_abs.ema(s)
+    smi = ma_ma_change / ma_ma_change_abs
+    signal = smi.ema(n)
+    return smi, signal
+
+
+#<note>332465</note>
+if __name__ == "__main__":
+    #<note>332918</note>
+    f = input_parameter("<param>211976</param>", 5)
+    s = input_parameter("<param>211978</param>", 20)
+    n = input_parameter("<param>211489</param>", 5)
+
+    #<note>332919</note>
+    smi, signal = smie(f, s, n)
+    
+    #<note>332466</note>
+    plot('SMI', smi)
+    plot('SIGNAL', signal, color=Color.rgb(255, 100, 0))
+
+    #<note>335178</note>
+    output_parameter(SMI=smi, SIGNAL=signal)¶– 

@@ -1,0 +1,28 @@
+
+ C8AD8DBC61164598B4A3662BBC21D12Dø#<note>332464</note>
+indicator('DC', '<name>231819</name>', True)
+
+def dc(n=20):
+    #<note>332958</note>
+    up = high().hhv(n)
+    down = low().llv(n)
+    middle = (up + down) / 2
+    return up, down, middle
+
+
+#<note>332465</note>
+if __name__ == "__main__":
+    #<note>332918</note>
+    n = input_parameter("<param>211489</param>", 20)
+
+    #<note>332919</note>
+    up, down, middle = dc(n)
+    
+    #<note>332466</note>
+    plot("UP", up, color=Color.blue)
+    plot("DOWN", down, color=Color.blue)
+    plot("MIDDLE", middle, color=Color.yellow)
+
+    #<note>335178</note>
+    output_parameter(UP=up, DOWN=down, MIDDLE=middle)
+    ©– 

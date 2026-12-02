@@ -1,0 +1,27 @@
+
+ 29E530A6F07342179333623AABBD8AC4∫#<note>332464</note>
+indicator('TRIX', '<name>211452</name>', False)
+
+def trix(p=12, n=20):
+    #<note>341809</note>
+    tr1 = close().ema(p).ema(p).ema(p)
+    trix_ = (tr1 - tr1.ref(1)) / tr1.ref(1) * 100
+    trma = trix_.sma(n)
+    return trix_, trma
+
+
+#<note>332465</note>
+if __name__ == "__main__":
+    #<note>332918</note>
+    p = input_parameter("<param>211488</param>", 12)
+    n = input_parameter("<param>211488</param>", 20)
+    
+    #<note>332919</note>
+    trix_, trma = trix(p, n)
+    
+    #<note>332466</note>
+    plot("TRIX", trix_, color=Color.hex("FF8D1E"))
+    plot("TRMA", trma, color=Color.hex("0CAEE6"))
+    
+    #<note>335178</note> 
+    output_parameter(TRIX=trix_, TRMA=trma)÷Û 

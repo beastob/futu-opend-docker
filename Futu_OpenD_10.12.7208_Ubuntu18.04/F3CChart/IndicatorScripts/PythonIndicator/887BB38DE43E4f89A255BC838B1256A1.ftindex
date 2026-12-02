@@ -1,0 +1,33 @@
+
+ 887BB38DE43E4f89A255BC838B1256A1”#<note>332464</note>
+indicator("RVI", "<name>231825</name>", False)
+
+from ftool import iff
+
+
+def rvi(p1=10, p2=14, p3=14):
+    #<note>341790</note>
+    stddev = close().std(p1).replace_na(0)
+    upper = iff(close() - close().ref(1) <= 0, 0, stddev).ema(p2)
+    lower = iff(close() - close().ref(1) > 0, 0, stddev).ema(p2)
+    rvi_ = upper / (upper + lower) * 100
+    rvima = rvi_.sma(p3)
+    return rvi_, rvima
+
+
+#<note>332465</note>
+if __name__ == "__main__":
+    #<note>332918</note>
+    p1 = input_parameter("<param>211489</param>", 10)
+    p2 = input_parameter("<param>211488</param>", 14)
+    p3 = input_parameter("<param>211493</param>", 14)
+    
+    #<note>332919</note>
+    rvi_, rvima = rvi(p1, p2, p3)
+    
+    #<note>332466</note>
+    plot("RVI", rvi_, color=Color.hex("0CAEE6"))
+    plot("RVIMA", rvima, color=Color.hex("FF8D1E"))
+    
+    #<note>335178</note>
+    output_parameter(RVI=rvi_, RVIMA=rvima)¯– 

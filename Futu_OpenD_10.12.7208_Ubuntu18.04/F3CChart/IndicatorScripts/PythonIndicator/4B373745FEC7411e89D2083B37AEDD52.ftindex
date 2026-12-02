@@ -1,0 +1,35 @@
+
+ 4B373745FEC7411e89D2083B37AEDD52Η#<note>332464</note>
+indicator('VR', '<name>211448</name>', False)
+
+from fmath import sum
+from ftool import iff
+
+
+def vr(n=26, m=6):
+    #<note>333086</note>
+    lc = close().ref(1)
+    th = sum(iff(close() > lc, vol(), 0), n)
+    tl = sum(iff(close() < lc, vol(), 0), n)
+    tq = sum(iff(close() == lc, vol(), 0), n)
+    vr_ = 100 * (th * 2 + tq) / (tl * 2 + tq)
+    vrma = vr_.sma(m)
+    return vr_, vrma
+
+
+#<note>332465</note>
+if __name__ == "__main__":
+    #<note>332918</note>
+    n = input_parameter("<param>211489</param>", 26)
+    m = input_parameter("<param>211488</param>", 6)
+
+    #<note>332919</note>
+    vr_, vrma = vr(n, m)
+
+    #<note>332466</note>
+    plot('VR', vr_, color=Color.hex('0CAEE6'))
+    plot('VRMA', vrma, color=Color.hex('FF8D1E'))
+            
+    #<note>335178</note>
+    output_parameter(VR=vr_, VRMA=vrma)
+άσ 

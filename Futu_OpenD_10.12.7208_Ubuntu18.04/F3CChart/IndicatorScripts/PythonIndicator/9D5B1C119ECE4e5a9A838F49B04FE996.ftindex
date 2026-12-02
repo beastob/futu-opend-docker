@@ -1,0 +1,29 @@
+
+ 9D5B1C119ECE4e5a9A838F49B04FE996 #<note>332464</note>
+indicator('FO', '<name>231853</name>', False)
+
+def fo(n=5, m=3):
+    #<note>341770</note>
+    tsf = close().forcast(n)
+    fosc = (close() - tsf.ref(1)) / close() * 100
+    sig = fosc.sma(m)
+    
+    return fosc, sig
+
+
+#<note>332465</note>
+if __name__ == "__main__":
+    #<note>332918</note>
+    n = input_parameter("<param>211489</param>", 5)
+    m = input_parameter("<param>211488</param>", 3)
+
+    #<note>332919</note>
+    fosc, sig = fo(n, m)
+    
+    #<note>332466</note>
+    plot("FOSC", fosc, color=Color.liblue)
+    plot("SIG", sig, color=Color.red)
+    plot_hline('line1', 0)
+
+    #<note>335178</note>
+    output_parameter(FOSC=fosc, SIG=sig)Ë– 

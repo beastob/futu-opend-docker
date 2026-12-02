@@ -1,0 +1,69 @@
+
+ D736E23DF8294126BA2FB251908A4321‹#<note>332464</note>
+indicator('PPSW', '<name>231828</name>', True)
+
+from fdatetime import period
+
+W_RANGE_DICT = {
+    BarType.K_1M: 420,
+    BarType.K_3M: 140,
+    BarType.K_5M: 84,
+    BarType.K_10M: 42,
+    BarType.K_15M: 28,
+    BarType.K_30M: 14,
+    BarType.K_60M: 7,
+    BarType.K_120M: 4,
+    BarType.K_180M: 3,
+    BarType.K_240M: 2,
+    BarType.K_DAY: 5,
+    BarType.K_WEEK: 4,
+    BarType.K_MON: 12,
+    BarType.K_QUARTER: 4,
+    BarType.K_YEAR: 10,
+    BarType.K_1S: 600,
+    BarType.K_5S: 120,
+    BarType.K_10S: 60,
+    BarType.K_15S: 40,
+    BarType.K_30S: 20,
+    BarType.K_45S: 13,
+}
+
+
+def ppsw():
+    #<note>333077</note>
+    current_period = period()
+    w_range = W_RANGE_DICT.get(current_period, 0)
+    w_high = high().hhv(w_range)
+    w_low = low().llv(w_range)
+    w_open = open(w_range)
+
+    pp = (w_high.ref(1) + w_low.ref(1) + 2 * w_open) / 4
+    r1 = 2 * pp - w_low.ref(1)
+    s1 = 2 * pp - w_high.ref(1)
+    r2 = pp + (w_high.ref(1) - w_low.ref(1))
+    s2 = pp - (w_high.ref(1) - w_low.ref(1))
+    r3 = w_high.ref(1) + 2 * (pp - w_low.ref(1))
+    s3 = w_low.ref(1) - 2 * (w_high.ref(1) - pp)
+    r4 = r3 + (w_high.ref(1) - w_low.ref(1))
+    s4 = s3 - (w_high.ref(1) - w_low.ref(1))
+    return pp, r1, s1, r2, s2, r3, s3, r4, s4
+
+
+#<note>332465</note>
+if __name__ == "__main__":
+    #<note>332919</note>
+    pp, r1, s1, r2, s2, r3, s3, r4, s4 = ppsw()
+    
+    #<note>332466</note>
+    plot('PP', pp, color=Color.hex('FF8D1E'))
+    plot('R1', r1, color=Color.hex('0CAEE6'))
+    plot('S1', s1, color=Color.hex('E970DC'))
+    plot('R2', r2, color=Color.hex('0080FF'))
+    plot('S2', s2, color=Color.hex('22C57E'))
+    plot('R3', r3, color=Color.hex('FF6060'))
+    plot('S3', s3, color=Color.hex('13FFFF'))
+    plot('R4', r4, color=Color.magenta)
+    plot('S4', s4, color=Color.hex('954FFF'))
+    
+    #<note>335178</note>
+    output_parameter(PP=pp, R1=r1, S1=s1, R2=r2, S2=s2, R3=r3, S3=s3, R4=r4, S4=s4)²– 

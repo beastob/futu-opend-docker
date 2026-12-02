@@ -1,0 +1,31 @@
+
+ 985FDB804012451bBA88F42C7D6507ADŽ#<note>332464</note>
+indicator('BOLL', '<name>211434</name>', True)
+
+
+def boll(sd=20, width=2):
+    #<note>332954</note>
+    dis = close().stdp(sd)
+    mid = close().sma(sd)
+    upper = mid + width * dis
+    lower = mid - width * dis
+    return mid, upper, lower
+
+
+#<note>332465</note>
+if __name__ == "__main__":
+    #<note>332918</note>
+    sd = input_parameter("<param>211489</param>", 20)
+    width = input_parameter("<param>211492</param>", 2)
+
+    #<note>332919</note>
+    mid, upper, lower = boll(sd, width)
+    
+    #<note>332466</note>
+    plot("MID", mid, color=Color.hex("FFAEC9"))
+    plot("UPPER", upper, color=Color.hex("FFC90E"))
+    plot("LOWER", lower, color=Color.hex("0CAEE6"))
+
+    #<note>335178</note>
+    output_parameter(MID=mid, UPPER=upper, LOWER=lower)
+    ®ó 

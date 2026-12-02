@@ -1,0 +1,47 @@
+
+ 3D7DEDB7AD4943218092E39849F1DE27å
+#<note>332464</note>
+indicator('CR', '<name>211436</name>', False)
+
+from fmath import sum
+
+
+def cr(n=26):
+    #<note>332957</note>
+    mid = (high(1) + low(1) + close(1)) / 3
+    cr = sum(max(0, high() - mid), n) / sum(max(0, mid - low()), n) * 100
+    return cr
+
+
+#<note>332465</note>
+if __name__ == "__main__":
+    #<note>332918</note>
+    n = input_parameter("<param>211489</param>", 26)
+    m1 = input_parameter("<param>211488</param>", 5)
+    m2 = input_parameter("<param>211488</param>", 10)
+    m3 = input_parameter("<param>211488</param>", 20)
+    m4 = input_parameter("<param>211488</param>", 60)
+
+    #<note>332919</note>
+    cr = cr(n)
+    ma1 = cr.sma(m1).ref(int(m1 // 2.5) + 1)
+    ma2 = cr.sma(m2).ref(int(m2 // 2.5) + 1)
+    ma3 = cr.sma(m3).ref(int(m3 // 2.5) + 1)
+    ma4 = cr.sma(m4).ref(int(m4 // 2.5) + 1)
+    
+    #<note>332466</note>
+    plot("CR", cr, color=Color.hex("#FF7F27"))
+    plot(f"CRMA{m1}", ma1, color=Color.hex("#FFAEC9"))
+    plot(f"CRMA{m2}", ma2, color=Color.hex("#FFC90E"))
+    plot(f"CRMA{m3}", ma3, color=Color.hex("#0CAEE6"))
+    plot(f"CRMA{m4}", ma4, color=Color.green)
+    plot_hline('line1', 50)
+    plot_hline('line2', 80)
+    plot_hline('line3', 150)
+    plot_hline('line4', 200)
+    plot_hline('line5', 300)
+    plot_hline('line6', 400)
+
+    #<note>335178</note>
+    output_parameter(CR=cr, MA1=ma1, MA2=ma2, MA3=ma3, MA4=ma4)
+    ±ó 

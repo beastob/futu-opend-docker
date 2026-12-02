@@ -1,0 +1,33 @@
+
+ D2F8499EB8D845c4828DE28AB550B36BŸ#<note>332464</note>
+indicator('EMA', '<name>211439</name>', True)
+
+from fta import ema
+
+
+def ema_(n=5):
+    #<note>332963</note>
+    return ema(close(), n)
+
+
+#<note>332465</note>
+if __name__ == '__main__':
+    #<note>332918</note>
+    p1 = input_parameter("<param>211488</param>", 5)
+    p2 = input_parameter("<param>211488</param>", 10)
+    p3 = input_parameter("<param>211488</param>", 20)
+    p4 = input_parameter("<param>211488</param>", 60)
+    p5 = input_parameter("<param>211488</param>", 120)
+    p6 = input_parameter("<param>211488</param>", 250)
+
+    #<note>332466</note>
+    plot('EMA5', ema_(p1), color=Color.hex('FF8D1E'))
+    plot('EMA10', ema_(p2), color=Color.hex('0CAEE6'))
+    plot('EMA20', ema_(p3), color=Color.hex('E970DC'))
+    plot('EMA60', ema_(p4), color=Color.hex('0080FF'))
+    plot('EMA120', ema_(p5), color=Color.hex('22C57E'))
+    plot('EMA250', ema_(p6), color=Color.hex('FF6060'))
+    
+    #<note>335178</note>
+    output_parameter(EMA1=ema_(p1), EMA2=ema_(p2), EMA3=ema_(p3), EMA4=ema_(p4), EMA5=ema_(p5), EMA6=ema_(p6))
+¸ó 
